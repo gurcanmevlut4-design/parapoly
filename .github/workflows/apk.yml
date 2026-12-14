@@ -1,0 +1,52 @@
+name: Parapoly
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: parapoly
+  cancel-in-progress: true
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Paketi ac
+        run: |
+          f=$(git log --name-only --format= -- '*.zip' | grep -m1 '\.zip$' || true)
+          if [ -n "$f" ] && [ -f "$f" ]; then unzip -o -q "$f" -d _z -x '*/.github/*'; cp -r "$(dirname "$(find _z -name index.html | head -1)")"/. .; fi
+          mkdir -p _site && cp index.html fb.js firebase-config.js manifest.webmanifest sw.js icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  pages:
+    needs: site
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Paketi ac ve APK derle
+        run: |
+          f=$(git log --name-only --format= -- '*.zip' | grep -m1 '\.zip$' || true)
+          if [ -n "$f" ] && [ -f "$f" ]; then unzip -o -q "$f" -d _z -x '*/.github/*'; cp -r "$(dirname "$(find _z -name index.html | head -1)")"/. .; fi
+          bash build.sh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN: ${{ github.run_number }}
+          REPO: ${{ github.repository }}
