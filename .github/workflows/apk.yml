@@ -48,5 +48,6 @@ jobs:
           bash build.sh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                    KS_PASS: ${{ secrets.KS_PASS }}
           RUN: ${{ github.run_number }}
           REPO: ${{ github.repository }}
