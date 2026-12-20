@@ -51,3 +51,16 @@ jobs:
           KS_PASS: ${{ secrets.KS_PASS }}
           RUN: ${{ github.run_number }}
           REPO: ${{ github.repository }}
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Firebase kurallarini yayinla
+        run: |
+          f=$(git log --name-only --format= -- '*.zip' | grep -m1 '\.zip$' || true)
+          if [ -n "$f" ] && [ -f "$f" ]; then unzip -o -q "$f" -d _z -x '*/.github/*'; cp -r "$(dirname "$(find _z -name index.html | head -1)")"/. .; fi
+          if [ -f rules.sh ]; then bash rules.sh; else echo "::warning::Pakette rules.sh yok, Firebase kurallari yayinlanmadi."; fi
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
