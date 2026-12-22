@@ -1,0 +1,29 @@
+name: Parapoly sikayet e-postasi
+# Oyundaki yeni sikayetleri 15 dakikada bir Parapoly Gmail adresine e-posta olarak gonderir.
+# Gizli anahtarlar: FIREBASE_SERVICE_ACCOUNT (Firebase kurallari icin zaten var) ve GMAIL_APP_PASSWORD.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: parapoly-sikayet
+  cancel-in-progress: false
+jobs:
+  mail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/
+          sparse-checkout-cone-mode: false
+      - name: Yeni sikayetleri e-postayla gonder
+        run: python3 .github/scripts/sikayet_mail.py
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DB_URL: https://parapoly-78f0d-default-rtdb.europe-west1.firebasedatabase.app
+          MAIL_USER: parapoly001@gmail.com
