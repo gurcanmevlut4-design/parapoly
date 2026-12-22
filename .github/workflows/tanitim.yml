@@ -1,9 +1,9 @@
 name: Tanitim sayfasi
-# Yalnizca tanitim/ klasoru degisince siteyi yeniden yayinlar; APK derlemez, surum cikarmaz.
+# Yalnizca tanitim/ ya da sayfalar/ klasoru degisince siteyi yeniden yayinlar; APK derlemez, surum cikarmaz.
 on:
   push:
     branches: [main]
-    paths: ['tanitim/**', '.github/workflows/tanitim.yml']
+    paths: ['tanitim/**', 'sayfalar/**', '.github/workflows/tanitim.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,6 +26,7 @@ jobs:
           mkdir -p _site && cp index.html fb.js firebase-config.js manifest.webmanifest sw.js icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png _site/
           for f in gizlilik.html hesap-silme.html destek.html indir.html; do if [ -f "$f" ]; then cp "$f" _site/; fi; done
           cp -r tanitim _site/
+          if [ -d sayfalar ]; then cp sayfalar/*.html _site/; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
