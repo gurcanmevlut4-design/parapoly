@@ -1,0 +1,51 @@
+# Parapoly iPhone derlemesi: GitHub'in Mac sunucusunda derler ve App Store Connect'e (TestFlight) yukler.
+# Bu dosya depoda .github/workflows/ios.yml olarak durur. Calismasi icin iki sart var:
+#  1) Yuklenen zip'in icinde IOS adli bos bir dosya olmali.
+#  2) GitHub > Settings > Secrets and variables > Actions altinda su gizli anahtarlar olmali:
+#     ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (App Store Connect API anahtari) ve APPLE_TEAM_ID.
+# Biri eksikse is yalnizca uyari verip biter; APK, site ve kurallar etkilenmez.
+name: Parapoly iOS
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: parapoly-ios
+  cancel-in-progress: true
+jobs:
+  ios:
+    runs-on: macos-15-intel  # Intel Mac sunucusu: Xcode 26 var ve Apple Silicon sunucularindaki kuyruk sorunu yok
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Paketi ac
+        id: z
+        run: |
+          f=$(git log --name-only --format= -- '*.zip' | grep -m1 '\.zip$' || true)
+          if [ -n "$f" ] && [ -f "$f" ]; then unzip -o -q "$f" -d _z -x '*/.github/*'; cp -r "$(dirname "$(find _z -name index.html | head -1)")"/. .; fi
+          if [ ! -f IOS ]; then echo "::notice::Pakette IOS dosyasi yok, iPhone derlemesi atlandi."; echo "go=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          for v in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 APPLE_TEAM_ID; do
+            if [ -z "${!v}" ]; then echo "::warning::$v gizli anahtari yok, iPhone derlemesi atlandi."; echo "go=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          done
+          echo "go=1" >> "$GITHUB_OUTPUT"
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      - uses: actions/setup-node@v4
+        if: steps.z.outputs.go == '1'
+        with:
+          node-version: 22
+      - name: Derle ve App Store Connect'e yukle
+        if: steps.z.outputs.go == '1'
+        run: bash build_ios.sh
+        env:
+          RUN: ${{ github.run_number }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
