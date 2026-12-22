@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Parapoly · Zar at, şehir al, tahtanın sahibi ol!</title>
+<meta name="description" content="Parapoly, Türkiye'nin şehirleri üzerinde oynanan yerli bir masa oyunu. Arkadaşlarınla çevrimiçi ya da botlara karşı ücretsiz oyna.">
+<meta name="theme-color" content="#1d0a52">
+<link rel="icon" href="img/logo.png">
+<link rel="apple-touch-icon" href="img/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Parapoly · Zar at, şehir al, tahtanın sahibi ol!">
+<meta property="og:description" content="Türkiye'nin şehirleri üzerinde oynanan yerli masa oyunu. Ücretsiz, Türkçe, çevrimiçi.">
+<meta property="og:image" content="https://gurcanmevlut4-design.github.io/parapoly/tanitim/img/paylas.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+/* Lilita One'da eksik Türkçe harfler için yedek (Montserrat, SIL OFL 1.1) */
+@font-face{font-family:'TRfix';src:url(trfix.woff) format('woff');font-display:swap;unicode-range:U+0130-0131,U+011E-011F,U+015E-015F,U+00C2,U+00E2,U+00CE,U+00EE,U+00DB,U+00FB}
+:root{--bg:#1d0a52;--bg2:#2a1172;--card:#2f1580;--line:#4b2aa8;--gold:#ffd24a;--gold2:#f5a400;--tx:#f4efff;--mut:#c6b8f2;--cy:#4fe3ff;--f:'Lilita One','TRfix',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--cy)}
+img{display:block;max-width:100%}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.f{font-family:var(--f);font-weight:400;letter-spacing:.3px}
+
+/* üst şerit */
+.nav{position:sticky;top:0;z-index:5;background:rgba(29,10,82,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav .w{display:flex;align-items:center;gap:10px;height:58px}
+.nav img{width:36px;height:36px;border-radius:10px}
+.nav b{font-family:var(--f);font-weight:400;font-size:22px;color:var(--gold);flex:1}
+.nav a.sm{font-family:var(--f);font-size:15px;text-decoration:none;color:#3a1d00;background:linear-gradient(#ffe27a,var(--gold2));padding:8px 14px;border-radius:12px;box-shadow:0 3px 0 #a35f00}
+
+/* giriş */
+.hero{position:relative;padding:34px 0 10px;text-align:center;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#5a2fd0 0%,#2a1172 45%,var(--bg) 80%)}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(2px 2px at 12% 20%,#fff8 50%,#0000 51%),radial-gradient(2px 2px at 78% 12%,#fff8 50%,#0000 51%),radial-gradient(1.5px 1.5px at 40% 8%,#fff6 50%,#0000 51%),radial-gradient(2px 2px at 90% 40%,#fff6 50%,#0000 51%),radial-gradient(1.5px 1.5px at 6% 52%,#fff6 50%,#0000 51%),radial-gradient(1.5px 1.5px at 60% 30%,#fff5 50%,#0000 51%);pointer-events:none}
+.hero .w{position:relative}
+.logo{width:92px;height:92px;border-radius:24px;margin:0 auto 10px;box-shadow:0 10px 30px #0008,0 0 0 3px #ffd24a55}
+.hero h1{margin:0;font-size:clamp(46px,13vw,84px);line-height:1;color:var(--gold);text-shadow:0 4px 0 #a35f00,0 10px 24px #0009}
+.tag{margin:12px 0 0;font-family:var(--f);font-size:clamp(20px,5.6vw,30px);line-height:1.2}
+.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.chips span{font-size:14px;font-weight:700;background:#ffffff14;border:1px solid #ffffff22;padding:5px 12px;border-radius:99px}
+.cta{display:flex;flex-direction:column;align-items:center;gap:12px;margin:24px auto 0;max-width:420px}
+.play{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font-family:var(--f);font-size:24px;color:#3a1d00;text-decoration:none;background:linear-gradient(#ffe88f,#ffc21a 55%,var(--gold2));padding:15px 20px;border-radius:18px;box-shadow:0 5px 0 #a35f00,0 12px 26px #0007;transition:transform .12s}
+.play:active{transform:translateY(3px);box-shadow:0 2px 0 #a35f00}
+.play i{font-style:normal;font-size:22px}
+.stores{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.st{position:relative;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#0d0626;border:1.5px solid #ffffff30;color:#fff;text-decoration:none;text-align:left}
+.st svg{width:26px;height:26px;flex:none}
+.st small{display:block;font-size:11px;color:#cfc6ee;line-height:1.1}
+.st b{display:block;font-size:17px;line-height:1.15}
+.st.soon{opacity:.8;cursor:default}
+.st em{position:absolute;top:-9px;right:8px;font-style:normal;font-size:11px;font-weight:800;color:#3a1d00;background:var(--gold);padding:1px 8px;border-radius:99px}
+.cast{display:flex;justify-content:center;align-items:flex-end;margin:26px auto 0;max-width:560px;height:clamp(170px,44vw,250px)}
+.cast img{height:100%;width:auto;margin:0 -14px;filter:drop-shadow(0 10px 14px #0009)}
+.cast img:nth-child(1),.cast img:nth-child(5){height:80%}
+.cast img:nth-child(2),.cast img:nth-child(4){height:90%}
+.cast img:nth-child(3){position:relative;z-index:2}
+.stage{height:22px;margin:-12px auto 0;max-width:520px;border-radius:50%;background:radial-gradient(#ffd24a66,#0000 70%)}
+
+section{padding:46px 0 0}
+.h2{text-align:center;margin:0 0 6px;font-size:clamp(28px,8vw,40px);color:var(--gold)}
+.sub{text-align:center;margin:0 auto 22px;color:var(--mut);max-width:560px}
+
+/* ekranlar */
+.shots{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.shots::-webkit-scrollbar{display:none}
+.shots figure{margin:0;flex:0 0 86%;max-width:640px;scroll-snap-align:center}
+.shots img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;border:2px solid #ffffff22;box-shadow:0 10px 26px #0008;background:#2a1172}
+.shots figcaption{text-align:center;font-weight:700;margin-top:8px;color:var(--mut);font-size:15px}
+.dots{display:flex;justify-content:center;gap:6px}
+.dots i{width:7px;height:7px;border-radius:9px;background:#ffffff33;transition:.2s}
+.dots i.on{width:20px;background:var(--gold)}
+
+/* özellikler */
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+.ft{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(160deg,var(--card),#241067);border:1px solid var(--line);border-radius:18px;padding:16px}
+.ft .ic{flex:none;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:#ffffff12}
+.ft h3{margin:0 0 3px;font-size:21px}
+.ft p{margin:0;color:var(--mut);font-size:15px}
+
+/* karakterler */
+.chars{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end}
+.chars div{text-align:center}
+.chars img{height:clamp(110px,28vw,200px);width:auto;margin:0 auto;filter:drop-shadow(0 8px 10px #0008)}
+.chars b{display:block;font-family:var(--f);font-weight:400;font-size:clamp(12px,3.4vw,17px);line-height:1.15;margin-top:6px}
+.chars small{display:block;color:var(--mut);font-size:clamp(10px,2.8vw,13px);line-height:1.2}
+
+/* güven */
+.safe{display:grid;gap:10px;background:#ffffff0c;border:1px solid #ffffff1c;border-radius:20px;padding:18px}
+.safe p{margin:0;display:flex;gap:10px;align-items:flex-start}
+.safe p span{font-size:20px;line-height:1.3}
+
+/* son çağrı */
+.last{margin-top:46px;text-align:center;padding:34px 20px;background:radial-gradient(90% 120% at 50% 100%,#5a2fd0,#2a1172 60%,var(--bg));border-top:1px solid #ffffff14}
+.last h2{margin:0 0 4px;font-size:clamp(28px,8vw,40px)}
+.last p{margin:0 0 18px;color:var(--mut)}
+
+footer{padding:28px 0 calc(34px + env(safe-area-inset-bottom));text-align:center;color:var(--mut);font-size:14px}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-bottom:12px}
+footer nav a{color:var(--tx);text-decoration:none;font-weight:600}
+footer p{margin:4px 0}
+
+@media(min-width:720px){
+ .grid{grid-template-columns:1fr 1fr}
+ .shots figure{flex-basis:56%}
+ .cta{max-width:460px}
+}
+@media(min-width:1000px){.grid{grid-template-columns:1fr 1fr 1fr}.shots{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="w">
+ <img src="img/logo.png" alt="">
+ <b>Parapoly</b>
+ <a class="sm" href="../">Oyna</a>
+</div></header>
+
+<main>
+<div class="hero"><div class="w">
+ <img class="logo" src="img/logo.png" alt="Parapoly simgesi">
+ <h1>PARAPOLY</h1>
+ <p class="tag">Zar at, şehir al,<br>tahtanın sahibi ol!</p>
+ <div class="chips"><span>Ücretsiz</span><span>Türkçe</span><span>Çevrimiçi</span></div>
+ <div class="cta">
+  <a class="play" href="../"><i>▶</i> Tarayıcıda oyna</a>
+  <div class="stores">
+   <a class="st soon" id="gp" aria-label="Google Play'de yakında">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M4 2.5 13.3 12 4 21.5c-.4-.2-.6-.6-.6-1.1V3.6c0-.5.2-.9.6-1.1z"/><path fill="#ffce00" d="m16.4 8.9 3.6 2c.9.5.9 1.7 0 2.2l-3.6 2-3.1-3.1z"/><path fill="#ff3a44" d="M4 21.5 13.3 12l3.1 3.1-10.8 6.2c-.6.3-1.1.4-1.6.2z"/><path fill="#00f076" d="M4 2.5c.5-.2 1-.1 1.6.2l10.8 6.2-3.1 3.1z"/></svg>
+    <span><small>Çok yakında</small><b>Google Play</b></span><em>Yakında</em>
+   </a>
+   <a class="st soon" id="as" aria-label="App Store'da yakında">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#1a8cff"/><path fill="#fff" d="M10.6 5.6c.3-.5.9-.6 1.4-.3.5.3.6.9.3 1.4L8.3 13.6h3.1l-1.2 2H5.8c-.6 0-1-.4-1-1s.4-1 1-1h1.3zm2.7 4.6 1.2-2 3.7 6.3h1.1c.6 0 1 .4 1 1s-.4 1-1 1H19l.9 1.6c.3.5.1 1.1-.4 1.4-.5.3-1.1.1-1.4-.4zM6.6 16.6h2.3l-.7 1.2c-.3.5-.9.7-1.4.4-.5-.3-.7-.9-.4-1.4z"/></svg>
+    <span><small>Çok yakında</small><b>App Store</b></span><em>Yakında</em>
+   </a>
+  </div>
+ </div>
+ <div class="cast">
+  <img src="img/kom.webp" alt="Komando Rex">
+  <img src="img/sul.webp" alt="Saray Hanımı Leyla">
+  <img src="img/yen.webp" alt="Yeniçeri Mehmet">
+  <img src="img/viz.webp" alt="Vezir Âlim">
+  <img src="img/kuy.webp" alt="Kuyumcu Ahmet">
+ </div>
+ <div class="stage"></div>
+</div></div>
+
+<section id="ekranlar">
+ <div class="w">
+  <h2 class="h2">Oyundan kareler</h2>
+  <p class="sub">İstanbul'dan Van'a, Antalya'dan Trabzon'a kadar şehirleri satın al, bina dik, kiraları topla.</p>
+ </div>
+ <div class="shots" id="shots">
+  <figure><img src="img/tahta.webp" alt="Oyun tahtası" loading="lazy" width="1280" height="720"><figcaption>Türkiye'nin şehirleri tahtada</figcaption></figure>
+  <figure><img src="img/menu.webp" alt="Ana menü" loading="lazy" width="1280" height="720"><figcaption>Botlara karşı ya da çevrimiçi oyna</figcaption></figure>
+  <figure><img src="img/karakter.webp" alt="Karakterler" loading="lazy" width="1280" height="720"><figcaption>Karakterini seç, kartlarla yükselt</figcaption></figure>
+  <figure><img src="img/klan.webp" alt="Klan ekranı" loading="lazy" width="1280" height="576"><figcaption>Klan kur, arkadaşlarınla yüksel</figcaption></figure>
+  <figure><img src="img/carsi.webp" alt="Çarşı" loading="lazy" width="1280" height="720"><figcaption>Paket aç, zar ve kart topla</figcaption></figure>
+  <figure><img src="img/cark.webp" alt="Şans Çarkı" loading="lazy" width="1280" height="720"><figcaption>Her gün Şans Çarkı</figcaption></figure>
+  <figure><img src="img/gunluk.webp" alt="Günlük ödül" loading="lazy" width="1280" height="720"><figcaption>Günlük ödüller ve seri</figcaption></figure>
+ </div>
+ <div class="dots" id="dots"></div>
+</section>
+
+<section id="ozellikler"><div class="w">
+ <h2 class="h2">Neler var?</h2>
+ <p class="sub">Tanıdık masa oyunu keyfi, yerli karakterler ve yepyeni yeteneklerle.</p>
+ <div class="grid">
+  <div class="ft"><div class="ic">🎲</div><div><h3>Zar at, şehir al</h3><p>Şehirleri satın al, bina ve simge yapı dik. Bir renk grubunu tamamla, kirayı katla, tekel kur.</p></div></div>
+  <div class="ft"><div class="ic">👥</div><div><h3>Arkadaşlarınla çevrimiçi</h3><p>Arkadaşlarını masaya davet et ya da hızlı oyunla yeni rakiplerle eşleş. Yazılı ve sesli sohbet.</p></div></div>
+  <div class="ft"><div class="ic">🤖</div><div><h3>Botlara karşı</h3><p>Kolay, normal ya da zor botlara karşı oyna. İnternet yokken bile.</p></div></div>
+  <div class="ft"><div class="ic">🧑‍🎨</div><div><h3>Karakterler ve zarlar</h3><p>Her karakterin ve zarın kendine özgü yeteneği var. Kartlarını topla, yükselt, S+ seviyesine çıkar.</p></div></div>
+  <div class="ft"><div class="ic">🛡️</div><div><h3>Klanlar ve lig</h3><p>Klan kur ya da başvur, klan sohbetinde konuş, kart ve zar bağışla. Ligde basamak basamak yüksel.</p></div></div>
+  <div class="ft"><div class="ic">🎁</div><div><h3>Her gün ödül</h3><p>Günlük ödül, Şans Çarkı, günlük görevler, başarımlar ve hafta sonu etkinlikleri.</p></div></div>
+ </div>
+</div></section>
+
+<section id="karakterler"><div class="w">
+ <h2 class="h2">Karakterlerle tanış</h2>
+ <p class="sub">Her birinin oyunu değiştiren bir yeteneği var. Daha fazlası oyunda.</p>
+ <div class="chars">
+  <div><img src="img/kom.webp" alt="" loading="lazy"><b>Komando Rex</b></div>
+  <div><img src="img/sul.webp" alt="" loading="lazy"><b>Saray Hanımı Leyla</b></div>
+  <div><img src="img/yen.webp" alt="" loading="lazy"><b>Yeniçeri Mehmet</b></div>
+  <div><img src="img/viz.webp" alt="" loading="lazy"><b>Vezir Âlim</b></div>
+  <div><img src="img/kuy.webp" alt="" loading="lazy"><b>Kuyumcu Ahmet</b></div>
+ </div>
+</div></section>
+
+<section id="adil"><div class="w">
+ <h2 class="h2">Adil ve güvenli</h2>
+ <div class="safe">
+  <p><span>✅</span>Oyunda gerçek parayla satış yok. Altın ve elmaslar oynayarak kazanılır.</p>
+  <p><span>🚩</span>Rahatsız edici oyuncuları şikayet edebilir ve engelleyebilirsin.</p>
+  <p><span>🗑️</span>Hesabını istediğin zaman oyunun içinden silebilirsin.</p>
+ </div>
+</div></section>
+</main>
+
+<div class="last">
+ <h2 class="f">Masaya otur!</h2>
+ <p>İndirmeden, hemen tarayıcında oyna.</p>
+ <div class="cta" style="margin-top:0"><a class="play" href="../"><i>▶</i> Tarayıcıda oyna</a></div>
+</div>
+
+<footer><div class="w">
+ <nav>
+  <a href="../gizlilik.html">Gizlilik politikası</a>
+  <a href="../hesap-silme.html">Hesap silme</a>
+  <a href="../destek.html">Destek</a>
+  <a href="mailto:parapoly001@gmail.com">parapoly001@gmail.com</a>
+ </nav>
+ <p>🇹🇷 Türk yapımı bir oyun</p>
+ <p>© 2026 LNYKOX STUDIO</p>
+</div></footer>
+
+<script>
+// Mağaza adresleri: uygulama yayına girince buraya yazılır, düğme kendiliğinden açılır.
+var STORE={play:'',ios:''};
+[['gp',STORE.play],['as',STORE.ios]].forEach(function(x){
+ var a=document.getElementById(x[0]);if(!x[1])return;
+ a.href=x[1];a.target='_blank';a.rel='noopener';a.classList.remove('soon');
+ a.querySelector('small').textContent=x[0]=='gp'?'Hemen indir':'İndir';a.querySelector('em').remove();
+ a.setAttribute('aria-label',a.querySelector('b').textContent);
+});
+(function(){
+ var s=document.getElementById('shots'),d=document.getElementById('dots'),f=s.children,n=f.length;
+ for(var i=0;i<n;i++)d.appendChild(document.createElement('i'));
+ function up(){var c=s.scrollLeft+s.clientWidth/2,b=0,bd=1e9;for(var i=0;i<n;i++){var m=f[i].offsetLeft+f[i].offsetWidth/2,k=Math.abs(m-c);if(k<bd){bd=k;b=i}}for(i=0;i<n;i++)d.children[i].className=i==b?'on':''}
+ s.addEventListener('scroll',up,{passive:true});up();
+})();
+</script>
+</body>
+</html>
