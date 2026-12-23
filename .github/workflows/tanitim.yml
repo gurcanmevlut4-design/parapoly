@@ -53,6 +53,8 @@ jobs:
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
   pages:
+    # Depo gizliyse ucretsiz planda Pages calismaz: is atlanir, yayin yalniz Firebase Hosting'e gider
+    if: ${{ !github.event.repository.private }}
     needs: site
     runs-on: ubuntu-latest
     environment:

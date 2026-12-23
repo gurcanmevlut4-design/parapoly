@@ -16,6 +16,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   ios:
+    # Depo gizliyken Mac dakikasi ucretlidir: yalniz elle baslatilinca calisir
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
     runs-on: macos-15-intel  # Intel Mac sunucusu: Xcode 26 var ve Apple Silicon sunucularindaki kuyruk sorunu yok
     steps:
       - uses: actions/checkout@v4

@@ -1,9 +1,9 @@
 name: Parapoly sikayet e-postasi
-# Oyundaki yeni sikayetleri 15 dakikada bir Parapoly Gmail adresine e-posta olarak gonderir.
+# Oyundaki yeni sikayetleri saatte bir Parapoly Gmail adresine e-posta olarak gonderir.
 # Gizli anahtarlar: FIREBASE_SERVICE_ACCOUNT (Firebase kurallari icin zaten var) ve GMAIL_APP_PASSWORD.
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '7 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
