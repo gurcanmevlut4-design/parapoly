@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Parapoly · Zar at, şehir al, tahtanın sahibi ol!</title>
 <meta name="description" content="Parapoly, Türkiye'nin şehirleri üzerinde oynanan yerli bir masa oyunu. Arkadaşlarınla çevrimiçi ya da botlara karşı ücretsiz oyna.">
-<meta name="theme-color" content="#1d0a52">
+<meta name="theme-color" content="#1a0b3f">
 <link rel="icon" href="img/logo.png">
 <link rel="apple-touch-icon" href="img/logo.png">
 <meta property="og:type" content="website">
@@ -19,144 +19,285 @@
 <style>
 /* Lilita One'da eksik Türkçe harfler için yedek (Montserrat, SIL OFL 1.1) */
 @font-face{font-family:'TRfix';src:url(trfix.woff) format('woff');font-display:swap;unicode-range:U+0130-0131,U+011E-011F,U+015E-015F,U+00C2,U+00E2,U+00CE,U+00EE,U+00DB,U+00FB}
-:root{--bg:#1d0a52;--bg2:#2a1172;--card:#2f1580;--line:#4b2aa8;--gold:#ffd24a;--gold2:#f5a400;--tx:#f4efff;--mut:#c6b8f2;--cy:#4fe3ff;--f:'Lilita One','TRfix',system-ui,-apple-system,'Segoe UI',sans-serif}
+:root{--bg:#1a0b3f;--bg2:#241056;--line:#4a2d93;--gold:#ffd24a;--gold2:#f5a400;--sand:#efe3c8;--ink:#3a1d00;--tx:#f6f1ff;--mut:#cbbef0;--teal:#2fd3bd;--f:'Lilita One','TRfix',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:var(--cy)}
-img{display:block;max-width:100%}
-.w{max-width:1080px;margin:0 auto;padding:0 20px}
-h1,h2,h3,.f{font-family:var(--f);font-weight:400;letter-spacing:.3px}
+a{color:inherit}
+img,video,svg{display:block;max-width:100%}
+img,video{height:auto}
+ul,ol{list-style:none;margin:0;padding:0}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--f);font-weight:400;letter-spacing:.2px;text-wrap:balance}
+h2{margin:0;font-size:clamp(32px,8.4vw,50px);line-height:1.08;color:var(--gold)}
+.sub{margin:10px 0 0;text-wrap:pretty;color:var(--mut);max-width:56ch;font-size:17px}
+section{padding:72px 0 0}
+
+/* düğmeler */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--f);font-size:22px;line-height:1.1;text-decoration:none;padding:15px 24px;border-radius:18px;border:0;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.b svg{width:28px;height:28px;flex:none}
+.b:active{transform:translateY(4px)}
+.gold{color:var(--ink);background:linear-gradient(#ffe88f,#ffc21a 55%,var(--gold2));box-shadow:0 5px 0 #a35f00,0 14px 26px #0006}
+.gold:active{box-shadow:0 1px 0 #a35f00}
+.teal{color:#04302c;background:linear-gradient(#7df2e0,var(--teal) 55%,#1fb3a0);box-shadow:0 5px 0 #0c6d62,0 14px 26px #0006}
+.teal:active{box-shadow:0 1px 0 #0c6d62}
+.sm{font-size:16px;padding:9px 15px;border-radius:13px;box-shadow:0 3px 0 #a35f00}
 
 /* üst şerit */
-.nav{position:sticky;top:0;z-index:5;background:rgba(29,10,82,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
-.nav .w{display:flex;align-items:center;gap:10px;height:58px}
-.nav img{width:36px;height:36px;border-radius:10px}
-.nav b{font-family:var(--f);font-weight:400;font-size:22px;color:var(--gold);flex:1}
-.nav a.sm{font-family:var(--f);font-size:15px;text-decoration:none;color:#3a1d00;background:linear-gradient(#ffe27a,var(--gold2));padding:8px 14px;border-radius:12px;box-shadow:0 3px 0 #a35f00}
+.nav{position:sticky;top:0;z-index:5;background:rgba(26,11,63,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nav .w{display:flex;align-items:center;gap:10px;height:60px}
+.nav .home{display:flex;align-items:center;gap:10px;flex:1;text-decoration:none;font-family:var(--f);font-size:23px;color:var(--gold)}
+.nav .home img{width:36px;height:36px;border-radius:10px}
+.nav nav{display:none;gap:24px;font-weight:650;font-size:15px;margin-right:12px}
+.nav nav a{text-decoration:none;color:var(--tx)}
+.nav nav a:hover{color:var(--gold)}
+.so{display:none;gap:8px;margin-right:6px}
+.so a{display:block;padding:4px}
+.so svg{width:26px;height:26px}
 
 /* giriş */
-.hero{position:relative;padding:34px 0 10px;text-align:center;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#5a2fd0 0%,#2a1172 45%,var(--bg) 80%)}
-.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(2px 2px at 12% 20%,#fff8 50%,#0000 51%),radial-gradient(2px 2px at 78% 12%,#fff8 50%,#0000 51%),radial-gradient(1.5px 1.5px at 40% 8%,#fff6 50%,#0000 51%),radial-gradient(2px 2px at 90% 40%,#fff6 50%,#0000 51%),radial-gradient(1.5px 1.5px at 6% 52%,#fff6 50%,#0000 51%),radial-gradient(1.5px 1.5px at 60% 30%,#fff5 50%,#0000 51%);pointer-events:none}
-.hero .w{position:relative}
-.logo{width:92px;height:92px;border-radius:24px;margin:0 auto 10px;box-shadow:0 10px 30px #0008,0 0 0 3px #ffd24a55}
-.hero h1{margin:0;font-size:clamp(46px,13vw,84px);line-height:1;color:var(--gold);text-shadow:0 4px 0 #a35f00,0 10px 24px #0009}
-.tag{margin:12px 0 0;font-family:var(--f);font-size:clamp(20px,5.6vw,30px);line-height:1.2}
-.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:16px 0 0}
-.chips span{font-size:14px;font-weight:700;background:#ffffff14;border:1px solid #ffffff22;padding:5px 12px;border-radius:99px}
-.cta{display:flex;flex-direction:column;align-items:center;gap:12px;margin:24px auto 0;max-width:420px}
-.play{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font-family:var(--f);font-size:24px;color:#3a1d00;text-decoration:none;background:linear-gradient(#ffe88f,#ffc21a 55%,var(--gold2));padding:15px 20px;border-radius:18px;box-shadow:0 5px 0 #a35f00,0 12px 26px #0007;transition:transform .12s}
-.play:active{transform:translateY(3px);box-shadow:0 2px 0 #a35f00}
-.play i{font-style:normal;font-size:22px}
-.stores{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
-.st{position:relative;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#0d0626;border:1.5px solid #ffffff30;color:#fff;text-decoration:none;text-align:left}
-.st svg{width:26px;height:26px;flex:none}
-.st small{display:block;font-size:11px;color:#cfc6ee;line-height:1.1}
-.st b{display:block;font-size:17px;line-height:1.15}
-.st.soon{opacity:.8;cursor:default}
-.st em{position:absolute;top:-9px;right:8px;font-style:normal;font-size:11px;font-weight:800;color:#3a1d00;background:var(--gold);padding:1px 8px;border-radius:99px}
-.cast{display:flex;justify-content:center;align-items:flex-end;margin:26px auto 0;max-width:560px;height:clamp(170px,44vw,250px)}
-.cast img{height:100%;width:auto;margin:0 -14px;filter:drop-shadow(0 10px 14px #0009)}
-.cast img:nth-child(1),.cast img:nth-child(5){height:80%}
-.cast img:nth-child(2),.cast img:nth-child(4){height:90%}
-.cast img:nth-child(3){position:relative;z-index:2}
-.stage{height:22px;margin:-12px auto 0;max-width:520px;border-radius:50%;background:radial-gradient(#ffd24a66,#0000 70%)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(#1a0b3f 0,#26123f 45%,#26123f)}
+.hero:before{content:"";position:absolute;left:0;right:0;bottom:0;height:min(66vw,640px);min-height:430px;background:url(img/ufuk.webp) 50% 100%/cover no-repeat;-webkit-mask:linear-gradient(#0000,#000 34%);mask:linear-gradient(#0000,#000 34%)}
+.hero .w{position:relative;display:grid;gap:30px;padding-top:30px}
+.txt{text-align:center}
+h1{margin:0;font-size:clamp(58px,18vw,112px);line-height:.95;color:var(--gold);text-shadow:0 5px 0 #a35f00,0 12px 26px #0009}
+.tag{margin:12px 0 0;font-family:var(--f);font-size:clamp(23px,6.6vw,36px);line-height:1.15}
+.lead{margin:12px auto 0;max-width:40ch;color:#e4daff;font-size:17px}
+.cta{display:grid;gap:14px;margin:22px auto 0;max-width:420px}
+.cta .b{width:100%}
+.stores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.st{display:flex;align-items:center;justify-content:center;gap:9px;padding:9px 10px;border-radius:13px;background:#0d0626cc;border:1px solid #ffffff2e;color:#fff;text-decoration:none;text-align:left}
+.st svg{width:24px;height:24px;flex:none}
+.st small{display:block;font-size:12px;color:#d5ccf2;line-height:1.15}
+.st b{display:block;font-size:16px;line-height:1.15}
+.tv{position:relative;max-width:640px;margin:0 auto;width:100%}
+.tv video{width:100%;aspect-ratio:16/9;border-radius:20px;border:4px solid var(--gold);box-shadow:0 0 0 4px #7a4300,0 22px 44px #0009;background:#26123f}
+.tv button{position:absolute;right:14px;bottom:14px;width:42px;height:42px;border-radius:50%;border:0;background:#140828cc;color:#fff;cursor:pointer;display:grid;place-items:center}
+.tv button svg{width:18px;height:18px}
+.tv .pl,.tv.dur .pa{display:none}.tv.dur .pl{display:block}
+.cast{position:relative;display:flex;justify-content:center;align-items:flex-end;height:clamp(170px,46vw,280px);margin-top:4px}
+.cast img{width:auto;margin:0 -1.2%;filter:drop-shadow(0 8px 10px #0007)}
+.c0{height:78%}.c1{height:88%}.c2{height:100%;z-index:2;position:relative}.c3{height:84%}.c4{height:82%}
+/* tahtanın kenarı */
+.strip{position:relative;display:flex;justify-content:center;background:#7a4a20;padding:5px 0 12px;border-top:4px solid #d99a4e;box-shadow:inset 0 -7px 0 #4e2c10}
+.strip i{flex:0 0 92px;height:82px;margin:0 2px;background:var(--sand);border-radius:5px;border-top:15px solid var(--c);font-style:normal;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2b1a2e;line-height:1.1}
+.strip b{font-family:var(--f);font-weight:400;font-size:15px}
+.strip s{text-decoration:none;font-size:14px;font-weight:700;margin-top:4px}
 
-section{padding:46px 0 0}
-.h2{text-align:center;margin:0 0 6px;font-size:clamp(28px,8vw,40px);color:var(--gold)}
-.sub{text-align:center;margin:0 auto 22px;color:var(--mut);max-width:560px}
+/* nasıl oynanır */
+.steps{display:grid;gap:16px;margin-top:28px;counter-reset:a}
+.steps li{counter-increment:a;position:relative;background:var(--sand);color:#2b1a2e;border-radius:20px;overflow:hidden;box-shadow:0 6px 0 #b98a4a}
+.steps img{width:100%;aspect-ratio:720/410;object-fit:cover}
+.steps div{padding:14px 18px 18px 74px;position:relative;min-height:88px}
+.steps div:before{content:counter(a);position:absolute;left:16px;top:-14px;width:46px;height:56px;display:grid;place-items:center;font:400 28px/1 var(--f);color:var(--ink);background:linear-gradient(#ffe88f,#ffc21a);border-radius:12px;box-shadow:0 4px 0 #a35f00}
+.steps h3{margin:0;font-size:24px;line-height:1.15;color:#4a1f7c}
+.steps p{margin:4px 0 0;font-size:16px;line-height:1.45}
+.tek{margin-top:44px;display:grid;gap:22px}
+.tek h3{margin:0;font-size:clamp(25px,6.4vw,34px)}
+.tek ul{display:grid;gap:26px}
+.tek li{text-align:center}
+@media(max-width:679px){.steps img{aspect-ratio:2/1}.tek ul{gap:16px}.tek li{display:grid;grid-template-columns:150px 1fr;column-gap:16px;text-align:left;align-items:center}.tek li svg{grid-row:1/3}.tek li b{align-self:end}.tek li span{align-self:start;margin:2px 0 0}}
+.tek li b{display:block;font-family:var(--f);font-weight:400;font-size:23px;color:var(--gold);margin-top:6px}
+.tek li span{display:block;text-wrap:balance;color:var(--mut);max-width:30ch;margin:2px auto 0}
+.bd{width:100%;max-width:290px;margin:0 auto;filter:drop-shadow(0 12px 14px #0007)}
 
-/* ekranlar */
-.shots{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.shots::-webkit-scrollbar{display:none}
-.shots figure{margin:0;flex:0 0 86%;max-width:640px;scroll-snap-align:center}
-.shots img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;border:2px solid #ffffff22;box-shadow:0 10px 26px #0008;background:#2a1172}
-.shots figcaption{text-align:center;font-weight:700;margin-top:8px;color:var(--mut);font-size:15px}
-.dots{display:flex;justify-content:center;gap:6px}
-.dots i{width:7px;height:7px;border-radius:9px;background:#ffffff33;transition:.2s}
-.dots i.on{width:20px;background:var(--gold)}
-
-/* özellikler */
-.grid{display:grid;grid-template-columns:1fr;gap:12px}
-.ft{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(160deg,var(--card),#241067);border:1px solid var(--line);border-radius:18px;padding:16px}
-.ft .ic{flex:none;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:#ffffff12}
-.ft h3{margin:0 0 3px;font-size:21px}
-.ft p{margin:0;color:var(--mut);font-size:15px}
+/* testçi */
+.test{position:relative;margin-top:84px;padding:0;background:#231338}
+.test .w{position:relative;display:grid;gap:26px;padding-top:48px;padding-bottom:52px}
+.test{background:linear-gradient(120deg,#0f5d57,#0b3f52 60%,#1f2466)}
+.test h2{color:#fff}
+.test .sub{color:#d5fff7}
+.test ol{display:grid;gap:14px;counter-reset:t}
+.test li{counter-increment:t;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start}
+.test li:before{content:counter(t);width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font:400 21px/1 var(--f);background:#ffffff24}
+.test li p{margin:0;padding-top:6px}
+.act{display:grid;gap:14px;justify-items:start;align-content:start}
+.act .b{width:100%}
+.copy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:15.5px;margin:0}
+.copy button{font:700 14px/1 system-ui,sans-serif;color:#fff;background:#ffffff22;border:1px solid #ffffff55;border-radius:10px;padding:9px 12px;cursor:pointer}
+.need{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;font-weight:700}
+.small{font-size:14.5px;color:#c9efe9;margin:0}
 
 /* karakterler */
-.chars{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end}
-.chars div{text-align:center}
-.chars img{height:clamp(110px,28vw,200px);width:auto;margin:0 auto;filter:drop-shadow(0 8px 10px #0008)}
-.chars b{display:block;font-family:var(--f);font-weight:400;font-size:clamp(12px,3.4vw,17px);line-height:1.15;margin-top:6px}
-.chars small{display:block;color:var(--mut);font-size:clamp(10px,2.8vw,13px);line-height:1.2}
+.sc{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:148px;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:26px 20px 14px;scrollbar-width:none}
+.sc::-webkit-scrollbar{display:none}
+.sc li{scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:18px;padding:14px 10px 14px;background:linear-gradient(color-mix(in srgb,var(--c) 78%,#1a0b3f),color-mix(in srgb,var(--c) 26%,#1a0b3f) 62%,#1c0d42)}
+.sc img{height:136px;width:auto;filter:drop-shadow(0 6px 7px #0007)}
+.sc b{font-family:var(--f);font-weight:400;font-size:17px;line-height:1.12;margin-top:10px}
+.sc span{font-size:13.5px;line-height:1.3;color:#e6dcff;margin-top:4px}
 
-/* güven */
-.safe{display:grid;gap:10px;background:#ffffff0c;border:1px solid #ffffff1c;border-radius:20px;padding:18px}
-.safe p{margin:0;display:flex;gap:10px;align-items:flex-start}
-.safe p span{font-size:20px;line-height:1.3}
+/* ekranlar */
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 20px 14px;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shots figure{margin:0;flex:0 0 86%;max-width:640px;scroll-snap-align:center}
+.shots img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#2a1172}
+.shots figcaption{margin-top:10px;font-weight:650;color:var(--mut)}
+.dots{display:flex;justify-content:center;gap:6px}
+.dots i{width:7px;height:7px;border-radius:9px;background:#ffffff40;transition:.2s}
+.dots i.on{width:20px;background:var(--gold)}
+.city{margin-top:30px}
+.city p{margin:0 0 12px;font-family:var(--f);font-size:21px}
+.city ul{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+.city ul::-webkit-scrollbar{display:none}
+.city li{position:relative;flex:1 0 128px}
+.city img{border-radius:12px;width:100%;aspect-ratio:7/4;object-fit:cover}
+.city b{position:absolute;left:10px;bottom:7px;font-size:14px;text-shadow:0 1px 4px #000,0 0 2px #000}
+
+/* özellikler */
+.ft{display:grid;gap:22px 34px;margin-top:26px}
+.ft li{display:grid;grid-template-columns:44px 1fr;gap:12px}
+.ft i{font-style:normal;font-size:31px;line-height:1.2}
+.ft h3{margin:0;font-size:22px}
+.ft p{margin:2px 0 0;color:var(--mut)}
+
+/* takip */
+.fol{display:grid;gap:18px;margin-top:26px}
+.vid{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;text-decoration:none;background:var(--bg2);border:1px solid var(--line)}
+.vid:hover{border-color:var(--gold)}
+.vid img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.vid span{display:flex;align-items:center;gap:10px;padding:12px 16px;font-family:var(--f);font-size:19px}
+.vid svg{width:28px;height:28px}
+.acc{display:grid;gap:12px}
+.acc a{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;text-decoration:none;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:14px 16px;transition:border-color .15s}
+.acc a:hover{border-color:var(--gold)}
+.acc svg{width:52px;height:52px}
+.acc b{display:block;font-family:var(--f);font-weight:400;font-size:21px;line-height:1.15}
+.acc span{color:var(--mut);font-size:15px}
+.acc em{font-style:normal;font-family:var(--f);color:var(--gold);font-size:17px}
+
+.safe{display:grid;gap:12px;margin-top:22px}
+.safe p{margin:0;display:grid;grid-template-columns:30px 1fr;gap:10px}
 
 /* son çağrı */
-.last{margin-top:46px;text-align:center;padding:34px 20px;background:radial-gradient(90% 120% at 50% 100%,#5a2fd0,#2a1172 60%,var(--bg));border-top:1px solid #ffffff14}
-.last h2{margin:0 0 4px;font-size:clamp(28px,8vw,40px)}
-.last p{margin:0 0 18px;color:var(--mut)}
-
-footer{padding:28px 0 calc(34px + env(safe-area-inset-bottom));text-align:center;color:var(--mut);font-size:14px}
-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-bottom:12px}
-footer nav a{color:var(--tx);text-decoration:none;font-weight:600}
+.last{position:relative;margin-top:84px;text-align:center;padding:64px 20px 150px;background:linear-gradient(#1a0b3f,#1a0b3f00 30%),url(img/izmir-genis.webp) 50% 30%/cover}
+.last h2{font-size:clamp(40px,11vw,66px);text-shadow:0 4px 0 #a35f00,0 10px 24px #0008}
+.last p{margin:8px auto 22px;font-size:18px;max-width:34ch;text-shadow:0 1px 8px #1a0b3f}
+.last .b{min-width:min(100%,300px)}
+footer{padding:30px 0 calc(34px + env(safe-area-inset-bottom));text-align:center;color:var(--mut);font-size:15px}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-bottom:14px}
+footer nav a{text-decoration:none;font-weight:600;color:var(--tx)}
+footer nav a:hover{text-decoration:underline}
+footer .so{display:flex;justify-content:center;margin:0 0 18px;gap:14px}
+footer .so svg{width:34px;height:34px}
 footer p{margin:4px 0}
 
-@media(min-width:720px){
- .grid{grid-template-columns:1fr 1fr}
+@media(min-width:680px){
+ .so{display:flex}
+ .steps{grid-template-columns:1fr 1fr}
+ .tek ul{grid-template-columns:repeat(3,1fr);gap:18px}
  .shots figure{flex-basis:56%}
- .cta{max-width:460px}
+ .ft{grid-template-columns:1fr 1fr}
 }
-@media(min-width:1000px){.grid{grid-template-columns:1fr 1fr 1fr}.shots{justify-content:flex-start}}
+@media(min-width:960px){
+ section{padding-top:104px}
+ .nav nav{display:flex}
+ .hero .w{grid-template-columns:1fr 1.12fr;align-items:center;gap:20px 52px;padding-top:56px}
+ .txt{text-align:left}.lead{margin-left:0}
+ .cta{margin-left:0;max-width:470px}
+ .cast{grid-column:1/-1;height:270px;margin-top:-6px}
+ .cast img{margin:0 .6%}
+ .strip i{flex-basis:104px;height:92px}
+ .steps{grid-template-columns:repeat(3,1fr);gap:22px}
+ .test{margin-top:112px}.test .w{grid-template-columns:1.1fr 1fr;gap:26px 60px;padding-top:64px;padding-bottom:68px;align-items:center}
+ .sc{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(7,1fr);grid-auto-columns:auto;max-width:1160px;margin:0 auto;overflow:visible}
+ .ft{grid-template-columns:repeat(3,1fr)}
+ .fol{grid-template-columns:1.35fr 1fr;gap:24px;align-items:stretch}
+ .vid img{flex:1;min-height:0}
+ .acc{grid-template-rows:repeat(3,1fr)}
+ .safe{grid-template-columns:repeat(3,1fr);gap:26px}
+ .shots{padding-left:max(20px,calc((100vw - 1120px)/2))}
+ .last{padding-bottom:190px;margin-top:112px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .cast img{animation:nefes 2.600s ease-in-out infinite alternate;transform-origin:50% 100%}
+ .c1{animation-delay:-.7s!important}.c2{animation-delay:-1.300s!important}.c3{animation-delay:-1.900s!important}.c4{animation-delay:-.3s!important}
+ @keyframes nefes{to{transform:scaleY(1.022)}}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffb03a"/><stop offset=".5" stop-color="#f0346b"/><stop offset="1" stop-color="#8a3ff0"/></linearGradient></defs></svg>
 
 <header class="nav"><div class="w">
- <img src="img/logo.png" alt="">
- <b>Parapoly</b>
- <a class="sm" href="../">Oyna</a>
+ <a class="home" href="#bas"><img src="img/logo.png" alt="" width="36" height="36">Parapoly</a>
+ <nav aria-label="Bölümler"><a href="#nasil">Nasıl oynanır</a><a href="#karakterler">Karakterler</a><a href="#testci">Testçi ol</a><a href="#takip">Takip et</a></nav>
+ <div class="so"><a href="https://www.youtube.com/@parapoly" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#ff2d3c"/><path fill="#fff" d="m10 8.8 5.6 3.2-5.6 3.2z"/></svg></a><a href="https://www.instagram.com/parapoly_/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><rect x="6" y="6" width="12" height="12" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="15.7" cy="8.3" r="1" fill="#fff"/></svg></a><a href="https://www.tiktok.com/@parapoly2" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="#0b0b12"/><g fill="none" stroke-width="2.3" stroke-linecap="round"><path stroke="#25f4ee" d="M12.4 6.2v8.2a2.7 2.7 0 1 1-2.7-2.7M12.4 6.4c.3 2 1.700 3.200 3.700 3.400"/><path stroke="#fe2c55" d="M13.600 7v8.200a2.700 2.700 0 1 1-2.700-2.700M13.600 7.200c.3 2 1.700 3.200 3.700 3.400"/><path stroke="#fff" d="M13 6.600v8.200a2.700 2.700 0 1 1-2.700-2.700M13 6.800c.3 2 1.700 3.200 3.700 3.400"/></g></svg></a></div>
+ <a class="b gold sm" href="../">Oyna</a>
 </div></header>
 
-<main>
+<main id="bas">
 <div class="hero"><div class="w">
- <img class="logo" src="img/logo.png" alt="Parapoly simgesi">
- <h1>PARAPOLY</h1>
- <p class="tag">Zar at, şehir al,<br>tahtanın sahibi ol!</p>
- <div class="chips"><span>Ücretsiz</span><span>Türkçe</span><span>Çevrimiçi</span></div>
- <div class="cta">
-  <a class="play" href="../"><i>▶</i> Tarayıcıda oyna</a>
-  <div class="stores">
-   <a class="st soon" id="gp" aria-label="Google Play'de yakında">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M4 2.5 13.3 12 4 21.5c-.4-.2-.6-.6-.6-1.1V3.6c0-.5.2-.9.6-1.1z"/><path fill="#ffce00" d="m16.4 8.9 3.6 2c.9.5.9 1.7 0 2.2l-3.6 2-3.1-3.1z"/><path fill="#ff3a44" d="M4 21.5 13.3 12l3.1 3.1-10.8 6.2c-.6.3-1.1.4-1.6.2z"/><path fill="#00f076" d="M4 2.5c.5-.2 1-.1 1.6.2l10.8 6.2-3.1 3.1z"/></svg>
-    <span><small>Çok yakında</small><b>Google Play</b></span><em>Yakında</em>
-   </a>
-   <a class="st soon" id="as" aria-label="App Store'da yakında">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#1a8cff"/><path fill="#fff" d="M10.6 5.6c.3-.5.9-.6 1.4-.3.5.3.6.9.3 1.4L8.3 13.6h3.1l-1.2 2H5.8c-.6 0-1-.4-1-1s.4-1 1-1h1.3zm2.7 4.6 1.2-2 3.7 6.3h1.1c.6 0 1 .4 1 1s-.4 1-1 1H19l.9 1.6c.3.5.1 1.1-.4 1.4-.5.3-1.1.1-1.4-.4zM6.6 16.6h2.3l-.7 1.2c-.3.5-.9.7-1.4.4-.5-.3-.7-.9-.4-1.4z"/></svg>
-    <span><small>Çok yakında</small><b>App Store</b></span><em>Yakında</em>
-   </a>
+ <div class="txt">
+  <h1>PARAPOLY</h1>
+  <p class="tag">Zar at, şehir al,<br>tahtanın sahibi ol!</p>
+  <p class="lead">Türkiye'nin şehirleri üzerinde oynanan yerli masa oyunu. Ücretsiz; arkadaşlarınla ya da botlara karşı.</p>
+  <div class="cta">
+   <a class="b gold" href="../">Tarayıcıda oyna</a>
+   <a class="b teal" href="#testci"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.500 17a8.500 8.500 0 0 1 4-6.700L6 7.700a.6.6 0 0 1 1-.6l1.600 2.700a9 9 0 0 1 6.800 0L17 7.100a.6.6 0 0 1 1 .6l-1.500 2.600a8.500 8.500 0 0 1 4 6.700z"/><circle cx="8.300" cy="14" r="1" fill="#06403c"/><circle cx="15.700" cy="14" r="1" fill="#06403c"/></svg>Android testçisi ol</a>
+   <div class="stores">
+    <a class="st" id="gp" aria-label="Google Play'de yakında">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M4 2.5 13.3 12 4 21.5c-.4-.2-.6-.6-.6-1.1V3.600c0-.5.2-.9.6-1.1z"/><path fill="#ffce00" d="m16.4 8.9 3.600 2c.9.5.9 1.700 0 2.200l-3.600 2-3.100-3.100z"/><path fill="#ff3a44" d="M4 21.5 13.3 12l3.100 3.100-10.800 6.200c-.6.3-1.100.4-1.600.2z"/><path fill="#00f076" d="M4 2.5c.5-.2 1-.1 1.600.2l10.800 6.200-3.100 3.100z"/></svg>
+     <span><small>Yakında</small><b>Google Play</b></span>
+    </a>
+    <a class="st" id="as" aria-label="App Store'da yakında">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#1a8cff"/><path fill="#fff" d="M10.6 5.600c.3-.5.9-.6 1.400-.3.5.3.6.9.3 1.400L8.300 13.600h3.100l-1.200 2H5.800c-.6 0-1-.4-1-1s.4-1 1-1h1.300zm2.700 4.600 1.200-2 3.700 6.300h1.100c.6 0 1 .4 1 1s-.4 1-1 1H19l.9 1.600c.3.5.1 1.100-.4 1.400-.5.3-1.100.1-1.400-.4zM6.600 16.600h2.300l-.7 1.200c-.3.5-.9.7-1.400.4-.5-.3-.7-.9-.4-1.400z"/></svg>
+     <span><small>Yakında</small><b>App Store</b></span>
+    </a>
+   </div>
   </div>
  </div>
- <div class="cast">
-  <img src="img/kom.webp" alt="Komando Rex">
-  <img src="img/sul.webp" alt="Saray Hanımı Leyla">
-  <img src="img/yen.webp" alt="Yeniçeri Mehmet">
-  <img src="img/viz.webp" alt="Vezir Âlim">
-  <img src="img/kuy.webp" alt="Kuyumcu Ahmet">
+ <div class="tv" id="tv">
+  <video id="v" muted loop playsinline preload="none" poster="img/oyun-kapak.webp" width="960" height="540" aria-label="Oyundan sessiz bir bölüm"><source src="img/oyun.mp4" type="video/mp4"></video>
+  <button type="button" id="vb" aria-label="Videoyu durdur ya da oynat"><svg class="pa" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg><svg class="pl" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="m4 2 12 7-12 7z"/></svg></button>
  </div>
- <div class="stage"></div>
-</div></div>
+ <div class="cast"><img src="img/k-hrs.webp" alt="Hırsız Kurnaz" class="c0" width="250" height="520"><img src="img/k-sul.webp" alt="Saray Hanımı Leyla" class="c1" width="267" height="520"><img src="img/k-yen.webp" alt="Yeniçeri Mehmet" class="c2" width="210" height="520"><img src="img/k-doc.webp" alt="Doktor Zeynep" class="c3" width="241" height="520"><img src="img/k-kom.webp" alt="Komando Rex" class="c4" width="300" height="520"></div>
+</div>
+<div class="strip" aria-hidden="true"><i style="--c:#ffc107"><b>BAŞLANGIÇ</b><s>🏁</s></i><i style="--c:#a0522d"><b>Kars</b><s>₺60</s></i><i style="--c:#a0522d"><b>Van</b><s>₺70</s></i><i style="--c:#8e44ad"><b>Şans</b><s>❓</s></i><i style="--c:#29b6f6"><b>Erzurum</b><s>₺90</s></i><i style="--c:#1f9c86"><b>Nemrut</b><s>₺150</s></i><i style="--c:#29b6f6"><b>Sivas</b><s>₺100</s></i><i style="--c:#29b6f6"><b>Tokat</b><s>₺110</s></i><i style="--c:#4fb3d9"><b>ISSIZ ADA</b><s>🏝️</s></i><i style="--c:#ec407a"><b>Konya</b><s>₺130</s></i><i style="--c:#ec407a"><b>Kayseri</b><s>₺140</s></i><i style="--c:#8e44ad"><b>Şans</b><s>❓</s></i><i style="--c:#ff9800"><b>Bursa</b><s>₺160</s></i><i style="--c:#1f9c86"><b>Kapadokya</b><s>₺180</s></i><i style="--c:#ff9800"><b>Eskişehir</b><s>₺170</s></i><i style="--c:#ff9800"><b>Hatay</b><s>₺185</s></i><i style="--c:#ff6f91"><b>FUAR</b><s>🎪</s></i><i style="--c:#e53935"><b>Aydın</b><s>₺200</s></i><i style="--c:#e53935"><b>Muğla</b><s>₺210</s></i><i style="--c:#8e44ad"><b>Şans</b><s>❓</s></i><i style="--c:#fdd835"><b>Trabzon</b><s>₺230</s></i><i style="--c:#1f9c86"><b>Pamukkale</b><s>₺200</s></i><i style="--c:#fdd835"><b>Adana</b><s>₺240</s></i><i style="--c:#fdd835"><b>Antep</b><s>₺255</s></i><i style="--c:#26a69a"><b>OTOBÜS</b><s>🚌</s></i><i style="--c:#43a047"><b>İzmir</b><s>₺280</s></i><i style="--c:#43a047"><b>Ankara</b><s>₺300</s></i><i style="--c:#8e44ad"><b>Şans</b><s>❓</s></i><i style="--c:#1f9c86"><b>Efes</b><s>₺220</s></i><i style="--c:#3f51b5"><b>Antalya</b><s>₺330</s></i><i style="--c:#78909c"><b>Vergi</b><s>🧾</s></i><i style="--c:#3f51b5"><b>İstanbul</b><s>₺380</s></i></div>
+</div>
+
+<section id="nasil"><div class="w">
+ <h2>Nasıl oynanır?</h2>
+ <p class="sub">Altı adımda bütün oyun. Gerisini tahtada öğrenirsin.</p>
+ <ol class="steps"><li><img src="img/adim-1.webp" alt="" loading="lazy" width="720" height="410"><div><h3>Zar at</h3><p>Çift ya da tek seç, AT düğmesine basılı tut ve bırak. Çift gelirse bir daha atarsın.</p></div></li><li><img src="img/adim-2.webp" alt="" loading="lazy" width="720" height="410"><div><h3>Şehir al</h3><p>Boş şehre geldin mi satın al. Ne kadar büyük bina dikersen kirası o kadar artar.</p></div></li><li><img src="img/adim-3.webp" alt="" loading="lazy" width="720" height="410"><div><h3>Kiranı topla</h3><p>Rakibin senin şehrine gelirse sana öder. Aynı renkteki şehirlerin hepsi seninse kira 2 katı olur.</p></div></li><li><img src="img/adim-4.webp" alt="" loading="lazy" width="720" height="410"><div><h3>Rakibin şehrini kap</h3><p>Kirayı ödedikten sonra şehri 2 katı fiyata elinden alabilirsin.</p></div></li><li><img src="img/adim-5.webp" alt="" loading="lazy" width="720" height="410"><div><h3>Simge yapını kur</h3><p>Otelini diktiğin şehre tekrar gel, simge yapı dik. O şehri artık kimse alamaz.</p></div></li><li><img src="img/adim-6.webp" alt="" loading="lazy" width="720" height="410"><div><h3>Tekel kur, kazan</h3><p>Üç tekelden birini tamamladığın anda oyun senin. Kimse kuramazsa son turda en zengin olan kazanır.</p></div></li></ol>
+ <div class="tek">
+  <h3>Anında kazandıran üç tekel</h3>
+  <ul>
+   <li><svg class="bd" viewBox="0 0 280 180" role="img" aria-label="Tahtanın bir kenarı dolu"><polygon points="140.0,11.9 282.5,89.8 140.0,167.7 -2.5,89.8" transform="translate(0 9)" fill="#6b3f1c"/><polygon points="140.0,11.9 282.5,89.8 140.0,167.7 -2.5,89.8" fill="#c98a45"/><polygon points="140.0,32.4 245.0,89.8 140.0,147.2 35.0,89.8" fill="#efe3c8"/><polygon points="140.0,17.1 152.9,24.2 140.0,31.3 127.1,24.2" fill="#d9c8a4"/><polygon points="125.0,25.3 137.9,32.4 125.0,39.5 112.1,32.4" fill="#d9c8a4"/><g class="on"><polygon points="167.9,32.4 155.0,39.5 142.1,32.4 142.1,25.4 155.0,32.5 167.9,25.4" fill="#e53935"/><polygon points="167.9,32.4 155.0,39.5 142.1,32.4 142.1,25.4 155.0,32.5 167.9,25.4" fill="#000" opacity=".28"/><polygon points="155.0,18.3 167.9,25.4 155.0,32.5 142.1,25.4" fill="#e53935" stroke="#fff6d0" stroke-width="1"/></g><polygon points="110.0,33.5 122.9,40.6 110.0,47.7 97.1,40.6" fill="#d9c8a4"/><g class="on"><polygon points="182.9,40.6 170.0,47.7 157.1,40.6 157.1,33.6 170.0,40.7 182.9,33.6" fill="#e53935"/><polygon points="182.9,40.6 170.0,47.7 157.1,40.6 157.1,33.6 170.0,40.7 182.9,33.6" fill="#000" opacity=".28"/><polygon points="170.0,26.5 182.9,33.6 170.0,40.7 157.1,33.6" fill="#e53935" stroke="#fff6d0" stroke-width="1"/></g><polygon points="95.0,41.7 107.9,48.8 95.0,55.9 82.1,48.8" fill="#d9c8a4"/><polygon points="185.0,41.7 197.9,48.8 185.0,55.9 172.1,48.8" fill="#d9c8a4"/><polygon points="80.0,49.9 92.9,57.0 80.0,64.1 67.1,57.0" fill="#d9c8a4"/><g class="on"><polygon points="212.9,57.0 200.0,64.1 187.1,57.0 187.1,50.0 200.0,57.1 212.9,50.0" fill="#fdd835"/><polygon points="212.9,57.0 200.0,64.1 187.1,57.0 187.1,50.0 200.0,57.1 212.9,50.0" fill="#000" opacity=".28"/><polygon points="200.0,42.9 212.9,50.0 200.0,57.1 187.1,50.0" fill="#fdd835" stroke="#fff6d0" stroke-width="1"/></g><polygon points="65.0,58.1 77.9,65.2 65.0,72.3 52.1,65.2" fill="#d9c8a4"/><g class="on"><polygon points="227.9,65.2 215.0,72.3 202.1,65.2 202.1,58.2 215.0,65.3 227.9,58.2" fill="#1f9c86"/><polygon points="227.9,65.2 215.0,72.3 202.1,65.2 202.1,58.2 215.0,65.3 227.9,58.2" fill="#000" opacity=".28"/><polygon points="215.0,51.1 227.9,58.2 215.0,65.3 202.1,58.2" fill="#1f9c86" stroke="#fff6d0" stroke-width="1"/></g><polygon points="50.0,66.3 62.9,73.4 50.0,80.5 37.1,73.4" fill="#d9c8a4"/><g class="on"><polygon points="242.9,73.4 230.0,80.5 217.1,73.4 217.1,66.4 230.0,73.5 242.9,66.4" fill="#fdd835"/><polygon points="242.9,73.4 230.0,80.5 217.1,73.4 217.1,66.4 230.0,73.5 242.9,66.4" fill="#000" opacity=".28"/><polygon points="230.0,59.3 242.9,66.4 230.0,73.5 217.1,66.4" fill="#fdd835" stroke="#fff6d0" stroke-width="1"/></g><polygon points="35.0,74.5 47.9,81.6 35.0,88.7 22.1,81.6" fill="#d9c8a4"/><g class="on"><polygon points="257.9,81.6 245.0,88.7 232.1,81.6 232.1,74.6 245.0,81.7 257.9,74.6" fill="#fdd835"/><polygon points="257.9,81.6 245.0,88.7 232.1,81.6 232.1,74.6 245.0,81.7 257.9,74.6" fill="#000" opacity=".28"/><polygon points="245.0,67.5 257.9,74.6 245.0,81.7 232.1,74.6" fill="#fdd835" stroke="#fff6d0" stroke-width="1"/></g><polygon points="20.0,82.7 32.9,89.8 20.0,96.9 7.1,89.8" fill="#d9c8a4"/><polygon points="260.0,82.7 272.9,89.8 260.0,96.9 247.1,89.8" fill="#d9c8a4"/><polygon points="35.0,90.9 47.9,98.0 35.0,105.1 22.1,98.0" fill="#d9c8a4"/><polygon points="245.0,90.9 257.9,98.0 245.0,105.1 232.1,98.0" fill="#d9c8a4"/><polygon points="50.0,99.1 62.9,106.2 50.0,113.3 37.1,106.2" fill="#d9c8a4"/><polygon points="230.0,99.1 242.9,106.2 230.0,113.3 217.1,106.2" fill="#d9c8a4"/><polygon points="65.0,107.3 77.9,114.4 65.0,121.5 52.1,114.4" fill="#d9c8a4"/><polygon points="215.0,107.3 227.9,114.4 215.0,121.5 202.1,114.4" fill="#d9c8a4"/><polygon points="80.0,115.5 92.9,122.6 80.0,129.7 67.1,122.6" fill="#d9c8a4"/><polygon points="200.0,115.5 212.9,122.6 200.0,129.7 187.1,122.6" fill="#d9c8a4"/><polygon points="95.0,123.7 107.9,130.8 95.0,137.9 82.1,130.8" fill="#d9c8a4"/><polygon points="185.0,123.7 197.9,130.8 185.0,137.9 172.1,130.8" fill="#d9c8a4"/><polygon points="110.0,131.9 122.9,139.0 110.0,146.1 97.1,139.0" fill="#d9c8a4"/><polygon points="170.0,131.9 182.9,139.0 170.0,146.1 157.1,139.0" fill="#d9c8a4"/><polygon points="125.0,140.1 137.9,147.2 125.0,154.3 112.1,147.2" fill="#d9c8a4"/><polygon points="155.0,140.1 167.9,147.2 155.0,154.3 142.1,147.2" fill="#d9c8a4"/><polygon points="140.0,148.3 152.9,155.4 140.0,162.5 127.1,155.4" fill="#d9c8a4"/></svg><b>Hat tekeli</b><span>Bir kenardaki bütün şehirler ve turistik yerler senin.</span></li>
+   <li><svg class="bd" viewBox="0 0 280 180" role="img" aria-label="Üç renk grubu dolu"><polygon points="140.0,11.9 282.5,89.8 140.0,167.7 -2.5,89.8" transform="translate(0 9)" fill="#6b3f1c"/><polygon points="140.0,11.9 282.5,89.8 140.0,167.7 -2.5,89.8" fill="#c98a45"/><polygon points="140.0,32.4 245.0,89.8 140.0,147.2 35.0,89.8" fill="#efe3c8"/><polygon points="140.0,17.1 152.9,24.2 140.0,31.3 127.1,24.2" fill="#d9c8a4"/><polygon points="125.0,25.3 137.9,32.4 125.0,39.5 112.1,32.4" fill="#d9c8a4"/><g class="on"><polygon points="167.9,32.4 155.0,39.5 142.1,32.4 142.1,25.4 155.0,32.5 167.9,25.4" fill="#e53935"/><polygon points="167.9,32.4 155.0,39.5 142.1,32.4 142.1,25.4 155.0,32.5 167.9,25.4" fill="#000" opacity=".28"/><polygon points="155.0,18.3 167.9,25.4 155.0,32.5 142.1,25.4" fill="#e53935" stroke="#fff6d0" stroke-width="1"/></g><polygon points="110.0,33.5 122.9,40.6 110.0,47.7 97.1,40.6" fill="#d9c8a4"/><g class="on"><polygon points="182.9,40.6 170.0,47.7 157.1,40.6 157.1,33.6 170.0,40.7 182.9,33.6" fill="#e53935"/><polygon points="182.9,40.6 170.0,47.7 157.1,40.6 157.1,33.6 170.0,40.7 182.9,33.6" fill="#000" opacity=".28"/><polygon points="170.0,26.5 182.9,33.6 170.0,40.7 157.1,33.6" fill="#e53935" stroke="#fff6d0" stroke-width="1"/></g><polygon points="95.0,41.7 107.9,48.8 95.0,55.9 82.1,48.8" fill="#d9c8a4"/><polygon points="185.0,41.7 197.9,48.8 185.0,55.9 172.1,48.8" fill="#d9c8a4"/><polygon points="80.0,49.9 92.9,57.0 80.0,64.1 67.1,57.0" fill="#d9c8a4"/><polygon points="200.0,49.9 212.9,57.0 200.0,64.1 187.1,57.0" fill="#d9c8a4"/><polygon points="65.0,58.1 77.9,65.2 65.0,72.3 52.1,65.2" fill="#d9c8a4"/><polygon points="215.0,58.1 227.9,65.2 215.0,72.3 202.1,65.2" fill="#d9c8a4"/><polygon points="50.0,66.3 62.9,73.4 50.0,80.5 37.1,73.4" fill="#d9c8a4"/><polygon points="230.0,66.3 242.9,73.4 230.0,80.5 217.1,73.4" fill="#d9c8a4"/><polygon points="35.0,74.5 47.9,81.6 35.0,88.7 22.1,81.6" fill="#d9c8a4"/><polygon points="245.0,74.5 257.9,81.6 245.0,88.7 232.1,81.6" fill="#d9c8a4"/><polygon points="20.0,82.7 32.9,89.8 20.0,96.9 7.1,89.8" fill="#d9c8a4"/><polygon points="260.0,82.7 272.9,89.8 260.0,96.9 247.1,89.8" fill="#d9c8a4"/><polygon points="35.0,90.9 47.9,98.0 35.0,105.1 22.1,98.0" fill="#d9c8a4"/><polygon points="245.0,90.9 257.9,98.0 245.0,105.1 232.1,98.0" fill="#d9c8a4"/><polygon points="50.0,99.1 62.9,106.2 50.0,113.3 37.1,106.2" fill="#d9c8a4"/><polygon points="230.0,99.1 242.9,106.2 230.0,113.3 217.1,106.2" fill="#d9c8a4"/><polygon points="65.0,107.3 77.9,114.4 65.0,121.5 52.1,114.4" fill="#d9c8a4"/><polygon points="215.0,107.3 227.9,114.4 215.0,121.5 202.1,114.4" fill="#d9c8a4"/><polygon points="80.0,115.5 92.9,122.6 80.0,129.7 67.1,122.6" fill="#d9c8a4"/><polygon points="200.0,115.5 212.9,122.6 200.0,129.7 187.1,122.6" fill="#d9c8a4"/><polygon points="95.0,123.7 107.9,130.8 95.0,137.9 82.1,130.8" fill="#d9c8a4"/><g class="on"><polygon points="197.9,130.8 185.0,137.9 172.1,130.8 172.1,123.8 185.0,130.9 197.9,123.8" fill="#3f51b5"/><polygon points="197.9,130.8 185.0,137.9 172.1,130.8 172.1,123.8 185.0,130.9 197.9,123.8" fill="#000" opacity=".28"/><polygon points="185.0,116.7 197.9,123.8 185.0,130.9 172.1,123.8" fill="#3f51b5" stroke="#fff6d0" stroke-width="1"/></g><g class="on"><polygon points="122.9,139.0 110.0,146.1 97.1,139.0 97.1,132.0 110.0,139.1 122.9,132.0" fill="#a0522d"/><polygon points="122.9,139.0 110.0,146.1 97.1,139.0 97.1,132.0 110.0,139.1 122.9,132.0" fill="#000" opacity=".28"/><polygon points="110.0,124.9 122.9,132.0 110.0,139.1 97.1,132.0" fill="#a0522d" stroke="#fff6d0" stroke-width="1"/></g><polygon points="170.0,131.9 182.9,139.0 170.0,146.1 157.1,139.0" fill="#d9c8a4"/><g class="on"><polygon points="137.9,147.2 125.0,154.3 112.1,147.2 112.1,140.2 125.0,147.3 137.9,140.2" fill="#a0522d"/><polygon points="137.9,147.2 125.0,154.3 112.1,147.2 112.1,140.2 125.0,147.3 137.9,140.2" fill="#000" opacity=".28"/><polygon points="125.0,133.1 137.9,140.2 125.0,147.3 112.1,140.2" fill="#a0522d" stroke="#fff6d0" stroke-width="1"/></g><g class="on"><polygon points="167.9,147.2 155.0,154.3 142.1,147.2 142.1,140.2 155.0,147.3 167.9,140.2" fill="#3f51b5"/><polygon points="167.9,147.2 155.0,154.3 142.1,147.2 142.1,140.2 155.0,147.3 167.9,140.2" fill="#000" opacity=".28"/><polygon points="155.0,133.1 167.9,140.2 155.0,147.3 142.1,140.2" fill="#3f51b5" stroke="#fff6d0" stroke-width="1"/></g><polygon points="140.0,148.3 152.9,155.4 140.0,162.5 127.1,155.4" fill="#d9c8a4"/></svg><b>Üçlü tekel</b><span>Üç renk grubunun bütün şehirleri senin.</span></li>
+   <li><svg class="bd" viewBox="0 0 280 180" role="img" aria-label="Dört turistik yer dolu"><polygon points="140.0,11.9 282.5,89.8 140.0,167.7 -2.5,89.8" transform="translate(0 9)" fill="#6b3f1c"/><polygon points="140.0,11.9 282.5,89.8 140.0,167.7 -2.5,89.8" fill="#c98a45"/><polygon points="140.0,32.4 245.0,89.8 140.0,147.2 35.0,89.8" fill="#efe3c8"/><polygon points="140.0,17.1 152.9,24.2 140.0,31.3 127.1,24.2" fill="#d9c8a4"/><polygon points="125.0,25.3 137.9,32.4 125.0,39.5 112.1,32.4" fill="#d9c8a4"/><polygon points="155.0,25.3 167.9,32.4 155.0,39.5 142.1,32.4" fill="#d9c8a4"/><polygon points="110.0,33.5 122.9,40.6 110.0,47.7 97.1,40.6" fill="#d9c8a4"/><polygon points="170.0,33.5 182.9,40.6 170.0,47.7 157.1,40.6" fill="#d9c8a4"/><g class="on"><polygon points="107.9,48.8 95.0,55.9 82.1,48.8 82.1,41.8 95.0,48.9 107.9,41.8" fill="#1f9c86"/><polygon points="107.9,48.8 95.0,55.9 82.1,48.8 82.1,41.8 95.0,48.9 107.9,41.8" fill="#000" opacity=".28"/><polygon points="95.0,34.7 107.9,41.8 95.0,48.9 82.1,41.8" fill="#1f9c86" stroke="#fff6d0" stroke-width="1"/></g><polygon points="185.0,41.7 197.9,48.8 185.0,55.9 172.1,48.8" fill="#d9c8a4"/><polygon points="80.0,49.9 92.9,57.0 80.0,64.1 67.1,57.0" fill="#d9c8a4"/><polygon points="200.0,49.9 212.9,57.0 200.0,64.1 187.1,57.0" fill="#d9c8a4"/><polygon points="65.0,58.1 77.9,65.2 65.0,72.3 52.1,65.2" fill="#d9c8a4"/><g class="on"><polygon points="227.9,65.2 215.0,72.3 202.1,65.2 202.1,58.2 215.0,65.3 227.9,58.2" fill="#1f9c86"/><polygon points="227.9,65.2 215.0,72.3 202.1,65.2 202.1,58.2 215.0,65.3 227.9,58.2" fill="#000" opacity=".28"/><polygon points="215.0,51.1 227.9,58.2 215.0,65.3 202.1,58.2" fill="#1f9c86" stroke="#fff6d0" stroke-width="1"/></g><polygon points="50.0,66.3 62.9,73.4 50.0,80.5 37.1,73.4" fill="#d9c8a4"/><polygon points="230.0,66.3 242.9,73.4 230.0,80.5 217.1,73.4" fill="#d9c8a4"/><polygon points="35.0,74.5 47.9,81.6 35.0,88.7 22.1,81.6" fill="#d9c8a4"/><polygon points="245.0,74.5 257.9,81.6 245.0,88.7 232.1,81.6" fill="#d9c8a4"/><polygon points="20.0,82.7 32.9,89.8 20.0,96.9 7.1,89.8" fill="#d9c8a4"/><polygon points="260.0,82.7 272.9,89.8 260.0,96.9 247.1,89.8" fill="#d9c8a4"/><polygon points="35.0,90.9 47.9,98.0 35.0,105.1 22.1,98.0" fill="#d9c8a4"/><polygon points="245.0,90.9 257.9,98.0 245.0,105.1 232.1,98.0" fill="#d9c8a4"/><polygon points="50.0,99.1 62.9,106.2 50.0,113.3 37.1,106.2" fill="#d9c8a4"/><polygon points="230.0,99.1 242.9,106.2 230.0,113.3 217.1,106.2" fill="#d9c8a4"/><g class="on"><polygon points="77.9,114.4 65.0,121.5 52.1,114.4 52.1,107.4 65.0,114.5 77.9,107.4" fill="#1f9c86"/><polygon points="77.9,114.4 65.0,121.5 52.1,114.4 52.1,107.4 65.0,114.5 77.9,107.4" fill="#000" opacity=".28"/><polygon points="65.0,100.3 77.9,107.4 65.0,114.5 52.1,107.4" fill="#1f9c86" stroke="#fff6d0" stroke-width="1"/></g><polygon points="215.0,107.3 227.9,114.4 215.0,121.5 202.1,114.4" fill="#d9c8a4"/><polygon points="80.0,115.5 92.9,122.6 80.0,129.7 67.1,122.6" fill="#d9c8a4"/><g class="on"><polygon points="212.9,122.6 200.0,129.7 187.1,122.6 187.1,115.6 200.0,122.7 212.9,115.6" fill="#1f9c86"/><polygon points="212.9,122.6 200.0,129.7 187.1,122.6 187.1,115.6 200.0,122.7 212.9,115.6" fill="#000" opacity=".28"/><polygon points="200.0,108.5 212.9,115.6 200.0,122.7 187.1,115.6" fill="#1f9c86" stroke="#fff6d0" stroke-width="1"/></g><polygon points="95.0,123.7 107.9,130.8 95.0,137.9 82.1,130.8" fill="#d9c8a4"/><polygon points="185.0,123.7 197.9,130.8 185.0,137.9 172.1,130.8" fill="#d9c8a4"/><polygon points="110.0,131.9 122.9,139.0 110.0,146.1 97.1,139.0" fill="#d9c8a4"/><polygon points="170.0,131.9 182.9,139.0 170.0,146.1 157.1,139.0" fill="#d9c8a4"/><polygon points="125.0,140.1 137.9,147.2 125.0,154.3 112.1,147.2" fill="#d9c8a4"/><polygon points="155.0,140.1 167.9,147.2 155.0,154.3 142.1,147.2" fill="#d9c8a4"/><polygon points="140.0,148.3 152.9,155.4 140.0,162.5 127.1,155.4" fill="#d9c8a4"/></svg><b>Turizm tekeli</b><span>Nemrut, Kapadokya, Pamukkale ve Efes senin.</span></li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="test" id="testci"><div class="w">
+ <div>
+  <h2>Android testçisi ol</h2>
+  <p class="sub">Parapoly Google Play'e çıkmadan önce ilk oynayanlardan biri ol. Senin gibi gönüllülere ihtiyacımız var.</p>
+  <p class="need"><span>📱 Android telefon</span><span>🇹🇷 Türkiye'den katılım</span><span>🗓️ 14 gün</span></p>
+ </div>
+ <ol>
+  <li><p>Play Store'da kullandığın Google hesabından bize <b>"Testçi"</b> konulu bir mail at.</p></li>
+  <li><p>Seni test listesine ekleyip katılma bağlantısını gönderelim.</p></li>
+  <li><p>Oyunu kur, 14 gün boyunca silme. Gördüğün hataları bize yaz.</p></li>
+ </ol>
+ <div class="act">
+  <a class="b gold" href="mailto:parapoly001@gmail.com?subject=Test%C3%A7i&amp;body=Merhaba%2C%20Parapoly%27nin%20Android%20testine%20kat%C4%B1lmak%20istiyorum.%0A%0ABu%20maili%20Play%20Store%27da%20kulland%C4%B1%C4%9F%C4%B1m%20hesaptan%20at%C4%B1yorum.">Testçi maili at</a>
+  <p class="copy">Mail açılmazsa adres: <b>parapoly001@gmail.com</b> <button type="button" id="cp">Kopyala</button></p>
+ </div>
+ <p class="small">Mail adresini test listesine eklemek ve sana davet göndermek için kullanırız. <a href="../gizlilik.html">Gizlilik politikası</a><br>iPhone kullanıyorsan şimdilik <a href="../">tarayıcıda oynayabilirsin</a>.</p>
+</div></section>
+
+<section id="karakterler">
+ <div class="w"><h2>21 karakter, 21 yetenek</h2>
+ <p class="sub">Yeniçeri mi, hırsız mı, balıkçı mı? Her biri oyunu başka türlü oynatır.</p></div>
+ <ul class="sc" tabindex="0" aria-label="Karakterler"><li style="--c:#3b6fe0"><img src="img/k-yen.webp" alt="" loading="lazy" width="210" height="520"><b>Yeniçeri Mehmet</b><span>Gelen kiraları artırır</span></li><li style="--c:#c04fe0"><img src="img/k-sul.webp" alt="" loading="lazy" width="267" height="520"><b>Saray Hanımı Leyla</b><span>Maaşı daha yüksektir</span></li><li style="--c:#9aa3ad"><img src="img/k-hrs.webp" alt="" loading="lazy" width="250" height="520"><b>Hırsız Kurnaz</b><span>Aynı karedeki rakipten para kapar</span></li><li style="--c:#26c6da"><img src="img/k-doc.webp" alt="" loading="lazy" width="241" height="520"><b>Doktor Zeynep</b><span>İflastan bir kez kurtulur</span></li><li style="--c:#e0284a"><img src="img/k-nin.webp" alt="" loading="lazy" width="228" height="340"><b>Ninja Gölge</b><span>Şehrini kaptırmayabilir</span></li><li style="--c:#6aa84f"><img src="img/k-kom.webp" alt="" loading="lazy" width="300" height="520"><b>Komando Rex</b><span>Her zar atışında para kazanır</span></li><li style="--c:#2ec4a6"><img src="img/k-viz.webp" alt="" loading="lazy" width="128" height="340"><b>Vezir Âlim</b><span>Rakip şehri daha ucuza alır</span></li><li style="--c:#13a6c9"><img src="img/k-blk.webp" alt="" loading="lazy" width="213" height="340"><b>Balıkçı Temel</b><span>Issız adada balık tutup kazanır</span></li><li style="--c:#d98b3a"><img src="img/k-cow.webp" alt="" loading="lazy" width="184" height="340"><b>Kovboy Jack</b><span>Bazen bir kare fazla gider</span></li><li style="--c:#ff9f1c"><img src="img/k-spy.webp" alt="" loading="lazy" width="162" height="340"><b>Casus Nehir</b><span>Şans karesinde iki kart çeker</span></li><li style="--c:#3b6fe0"><img src="img/k-pol.webp" alt="" loading="lazy" width="149" height="340"><b>Polis Memur Selim</b><span>Issız adaya düşmeyebilir</span></li><li style="--c:#ffc93c"><img src="img/k-kuy.webp" alt="" loading="lazy" width="140" height="340"><b>Kuyumcu Ahmet</b><span>Oyun sonunda mülkleri değerlenir</span></li><li style="--c:#c77d2e"><img src="img/k-aga.webp" alt="" loading="lazy" width="183" height="340"><b>Ağa Hasan</b><span>Oyuna kendi şehriyle başlar</span></li><li style="--c:#f5b800"><img src="img/k-pst.webp" alt="" loading="lazy" width="151" height="340"><b>Postacı Hatice</b><span>Üstünden geçtiği rakip şehirlerden para alır</span></li><li style="--c:#7e8ba3"><img src="img/k-bek.webp" alt="" loading="lazy" width="153" height="340"><b>Bekçi Rıza</b><span>Gelen rakibi bir tur bekletebilir</span></li><li style="--c:#ff7a1a"><img src="img/k-ust.webp" alt="" loading="lazy" width="148" height="340"><b>İnşaat Ustası Selim</b><span>Başlangıçtan geçince indirimli kat çıkar</span></li><li style="--c:#e63946"><img src="img/k-cyb.webp" alt="" loading="lazy" width="164" height="340"><b>Siber Asker X-9</b><span>Kirayı indirimli öder</span></li><li style="--c:#1e9e6a"><img src="img/k-gis.webp" alt="" loading="lazy" width="169" height="340"><b>Gişe Memuru Sevgi</b><span>Başlangıca tam gelince maaşı katlanır</span></li><li style="--c:#a1785c"><img src="img/k-kap.webp" alt="" loading="lazy" width="160" height="340"><b>Kapıcı Cemal</b><span>Kendi şehrine gelince kira toplar</span></li><li style="--c:#38b6ff"><img src="img/k-gen.webp" alt="" loading="lazy" width="157" height="340"><b>Beyefendi Kemal</b><span>Binaları daha ucuza diker</span></li><li style="--c:#d4a017"><img src="img/k-med.webp" alt="" loading="lazy" width="170" height="340"><b>Meddah Ferit</b><span>İki karakterin yeteneğini taklit eder</span></li></ul>
+</section>
 
 <section id="ekranlar">
- <div class="w">
-  <h2 class="h2">Oyundan kareler</h2>
-  <p class="sub">İstanbul'dan Van'a, Antalya'dan Trabzon'a kadar şehirleri satın al, bina dik, kiraları topla.</p>
- </div>
- <div class="shots" id="shots">
+ <div class="w"><h2>Oyundan kareler</h2></div>
+ <div class="shots" id="shots" tabindex="0" aria-label="Ekran görüntüleri">
   <figure><img src="img/tahta.webp" alt="Oyun tahtası" loading="lazy" width="1280" height="720"><figcaption>Türkiye'nin şehirleri tahtada</figcaption></figure>
   <figure><img src="img/menu.webp" alt="Ana menü" loading="lazy" width="1280" height="720"><figcaption>Botlara karşı ya da çevrimiçi oyna</figcaption></figure>
   <figure><img src="img/karakter.webp" alt="Karakterler" loading="lazy" width="1280" height="720"><figcaption>Karakterini seç, kartlarla yükselt</figcaption></figure>
@@ -165,36 +306,37 @@ footer p{margin:4px 0}
   <figure><img src="img/cark.webp" alt="Şans Çarkı" loading="lazy" width="1280" height="720"><figcaption>Her gün Şans Çarkı</figcaption></figure>
   <figure><img src="img/gunluk.webp" alt="Günlük ödül" loading="lazy" width="1280" height="720"><figcaption>Günlük ödüller ve seri</figcaption></figure>
  </div>
- <div class="dots" id="dots"></div>
+ <div class="dots" id="dots" aria-hidden="true"></div>
+ <div class="w city"><p>Maçlar yedi farklı manzarada geçer</p><ul tabindex="0" aria-label="Manzaralar"><li><img src="img/s-istanbul.webp" alt="" loading="lazy" width="420" height="240"><b>İstanbul</b></li><li><img src="img/s-kapadokya.webp" alt="" loading="lazy" width="420" height="240"><b>Kapadokya</b></li><li><img src="img/s-antalya.webp" alt="" loading="lazy" width="420" height="240"><b>Antalya</b></li><li><img src="img/s-ankara.webp" alt="" loading="lazy" width="420" height="240"><b>Ankara</b></li><li><img src="img/s-izmir.webp" alt="" loading="lazy" width="420" height="240"><b>İzmir</b></li><li><img src="img/s-karadeniz.webp" alt="" loading="lazy" width="420" height="240"><b>Karadeniz</b></li><li><img src="img/s-erzurum.webp" alt="" loading="lazy" width="420" height="240"><b>Erzurum</b></li></ul></div>
 </section>
 
 <section id="ozellikler"><div class="w">
- <h2 class="h2">Neler var?</h2>
- <p class="sub">Tanıdık masa oyunu keyfi, yerli karakterler ve yepyeni yeteneklerle.</p>
- <div class="grid">
-  <div class="ft"><div class="ic">🎲</div><div><h3>Zar at, şehir al</h3><p>Şehirleri satın al, bina ve simge yapı dik. Bir renk grubunu tamamla, kirayı katla, tekel kur.</p></div></div>
-  <div class="ft"><div class="ic">👥</div><div><h3>Arkadaşlarınla çevrimiçi</h3><p>Arkadaşlarını masaya davet et ya da hızlı oyunla yeni rakiplerle eşleş. Yazılı ve sesli sohbet.</p></div></div>
-  <div class="ft"><div class="ic">🤖</div><div><h3>Botlara karşı</h3><p>Kolay, normal ya da zor botlara karşı oyna. İnternet yokken bile.</p></div></div>
-  <div class="ft"><div class="ic">🧑‍🎨</div><div><h3>Karakterler ve zarlar</h3><p>Her karakterin ve zarın kendine özgü yeteneği var. Kartlarını topla, yükselt, S+ seviyesine çıkar.</p></div></div>
-  <div class="ft"><div class="ic">🛡️</div><div><h3>Klanlar ve lig</h3><p>Klan kur ya da başvur, klan sohbetinde konuş, kart ve zar bağışla. Ligde basamak basamak yüksel.</p></div></div>
-  <div class="ft"><div class="ic">🎁</div><div><h3>Her gün ödül</h3><p>Günlük ödül, Şans Çarkı, günlük görevler, başarımlar ve hafta sonu etkinlikleri.</p></div></div>
- </div>
+ <h2>Oyunda neler var?</h2>
+ <ul class="ft">
+  <li><i>👥</i><div><h3>Arkadaşlarınla çevrimiçi</h3><p>Masa kur, davet et ya da hızlı oyunla eşleş. Yazılı ve sesli sohbet var.</p></div></li>
+  <li><i>🤖</i><div><h3>Botlara karşı</h3><p>Kolay, normal ya da zor botlarla oyna. İnternet yokken bile.</p></div></li>
+  <li><i>🎲</i><div><h3>Özel zarlar</h3><p>Her zarın ayrı bir yeteneği var. Kart topla, yükselt.</p></div></li>
+  <li><i>🛡️</i><div><h3>Klanlar ve lig</h3><p>Klan kur ya da başvur, kart bağışla, ligde yüksel.</p></div></li>
+  <li><i>❓</i><div><h3>Şans kartları</h3><p>Melek kartı, deprem, şehir takası. Bir kart her şeyi değiştirir.</p></div></li>
+  <li><i>🎁</i><div><h3>Her gün ödül</h3><p>Günlük ödül, Şans Çarkı, görevler ve hafta sonu etkinlikleri.</p></div></li>
+ </ul>
 </div></section>
 
-<section id="karakterler"><div class="w">
- <h2 class="h2">Karakterlerle tanış</h2>
- <p class="sub">Her birinin oyunu değiştiren bir yeteneği var. Daha fazlası oyunda.</p>
- <div class="chars">
-  <div><img src="img/kom.webp" alt="" loading="lazy"><b>Komando Rex</b></div>
-  <div><img src="img/sul.webp" alt="" loading="lazy"><b>Saray Hanımı Leyla</b></div>
-  <div><img src="img/yen.webp" alt="" loading="lazy"><b>Yeniçeri Mehmet</b></div>
-  <div><img src="img/viz.webp" alt="" loading="lazy"><b>Vezir Âlim</b></div>
-  <div><img src="img/kuy.webp" alt="" loading="lazy"><b>Kuyumcu Ahmet</b></div>
+<section id="takip"><div class="w">
+ <h2>Bizi takip et</h2>
+ <p class="sub">Komik oyun anları, yeni videolar ve oyundaki gelişmeler burada.</p>
+ <div class="fol">
+  <a class="vid" href="https://youtu.be/2nuPEWM_jSE" target="_blank" rel="noopener"><img src="img/video-kapak.webp" alt="Parapoly tanıtım videosu" loading="lazy" width="960" height="540"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#ff2d3c"/><path fill="#fff" d="m10 8.8 5.6 3.2-5.6 3.2z"/></svg>Tanıtım videosunu izle</span></a>
+  <div class="acc">
+   <a href="https://www.youtube.com/@parapoly" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#ff2d3c"/><path fill="#fff" d="m10 8.8 5.6 3.2-5.6 3.2z"/></svg><div><b>YouTube</b><span>@parapoly</span></div><em>Abone ol</em></a>
+   <a href="https://www.instagram.com/parapoly_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><rect x="6" y="6" width="12" height="12" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="15.7" cy="8.3" r="1" fill="#fff"/></svg><div><b>Instagram</b><span>@parapoly_</span></div><em>Takip et</em></a>
+   <a href="https://www.tiktok.com/@parapoly2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="#0b0b12"/><g fill="none" stroke-width="2.3" stroke-linecap="round"><path stroke="#25f4ee" d="M12.4 6.2v8.2a2.7 2.7 0 1 1-2.7-2.7M12.4 6.4c.3 2 1.700 3.200 3.700 3.400"/><path stroke="#fe2c55" d="M13.600 7v8.200a2.700 2.700 0 1 1-2.700-2.700M13.600 7.200c.3 2 1.700 3.200 3.700 3.400"/><path stroke="#fff" d="M13 6.600v8.200a2.700 2.700 0 1 1-2.700-2.700M13 6.800c.3 2 1.700 3.200 3.700 3.400"/></g></svg><div><b>TikTok</b><span>@parapoly2</span></div><em>Takip et</em></a>
+  </div>
  </div>
 </div></section>
 
 <section id="adil"><div class="w">
- <h2 class="h2">Adil ve güvenli</h2>
+ <h2>Adil ve güvenli</h2>
  <div class="safe">
   <p><span>✅</span>Oyunda gerçek parayla satış yok. Altın ve elmaslar oynayarak kazanılır.</p>
   <p><span>🚩</span>Rahatsız edici oyuncuları şikayet edebilir ve engelleyebilirsin.</p>
@@ -204,13 +346,14 @@ footer p{margin:4px 0}
 </main>
 
 <div class="last">
- <h2 class="f">Masaya otur!</h2>
+ <h2>Masaya otur!</h2>
  <p>İndirmeden, hemen tarayıcında oyna.</p>
- <div class="cta" style="margin-top:0"><a class="play" href="../"><i>▶</i> Tarayıcıda oyna</a></div>
+ <a class="b gold" href="../">Tarayıcıda oyna</a>
 </div>
 
 <footer><div class="w">
- <nav>
+ <div class="so"><a href="https://www.youtube.com/@parapoly" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#ff2d3c"/><path fill="#fff" d="m10 8.8 5.6 3.2-5.6 3.2z"/></svg></a><a href="https://www.instagram.com/parapoly_/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><rect x="6" y="6" width="12" height="12" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="15.7" cy="8.3" r="1" fill="#fff"/></svg></a><a href="https://www.tiktok.com/@parapoly2" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="#0b0b12"/><g fill="none" stroke-width="2.3" stroke-linecap="round"><path stroke="#25f4ee" d="M12.4 6.2v8.2a2.7 2.7 0 1 1-2.7-2.7M12.4 6.4c.3 2 1.700 3.200 3.700 3.400"/><path stroke="#fe2c55" d="M13.600 7v8.200a2.700 2.700 0 1 1-2.700-2.700M13.600 7.200c.3 2 1.700 3.200 3.700 3.400"/><path stroke="#fff" d="M13 6.600v8.200a2.700 2.700 0 1 1-2.700-2.700M13 6.800c.3 2 1.700 3.200 3.700 3.400"/></g></svg></a></div>
+ <nav aria-label="Alt bağlantılar">
   <a href="../gizlilik.html">Gizlilik politikası</a>
   <a href="../hesap-silme.html">Hesap silme</a>
   <a href="../destek.html">Destek</a>
@@ -225,16 +368,32 @@ footer p{margin:4px 0}
 var STORE={play:'',ios:''};
 [['gp',STORE.play],['as',STORE.ios]].forEach(function(x){
  var a=document.getElementById(x[0]);if(!x[1])return;
- a.href=x[1];a.target='_blank';a.rel='noopener';a.classList.remove('soon');
- a.querySelector('small').textContent=x[0]=='gp'?'Hemen indir':'İndir';a.querySelector('em').remove();
+ a.href=x[1];a.target='_blank';a.rel='noopener';
+ a.querySelector('small').textContent='Hemen indir';
  a.setAttribute('aria-label',a.querySelector('b').textContent);
 });
 (function(){
  var s=document.getElementById('shots'),d=document.getElementById('dots'),f=s.children,n=f.length;
  for(var i=0;i<n;i++)d.appendChild(document.createElement('i'));
- function up(){var c=s.scrollLeft+s.clientWidth/2,b=0,bd=1e9;for(var i=0;i<n;i++){var m=f[i].offsetLeft+f[i].offsetWidth/2,k=Math.abs(m-c);if(k<bd){bd=k;b=i}}for(i=0;i<n;i++)d.children[i].className=i==b?'on':''}
+ function up(){var c=s.scrollLeft+s.clientWidth/2,b=0,bd=1e9;for(var i=0;i<n;i++){var m=f[i].offsetLeft-s.offsetLeft+f[i].offsetWidth/2,k=Math.abs(m-c);if(k<bd){bd=k;b=i}}if(s.scrollLeft<8)b=0;if(s.scrollLeft>s.scrollWidth-s.clientWidth-8)b=n-1;for(i=0;i<n;i++)d.children[i].className=i==b?'on':''}
  s.addEventListener('scroll',up,{passive:true});up();
 })();
+// Tahtanın kenarı: İstanbul ve Başlangıç ortada kalsın diye şerit iki kez dizilir.
+(function(){var t=document.querySelector('.strip');t.innerHTML+=t.innerHTML})();
+// Oyun videosu: görünürken oynar, hareket istemeyenlerde durur.
+(function(){
+ var v=document.getElementById('v'),t=document.getElementById('tv'),el=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function m(){t.classList.toggle('dur',v.paused)}
+ function go(){var p=v.play();if(p&&p.catch)p.catch(m)}
+ v.addEventListener('play',m);v.addEventListener('pause',m);m();
+ document.getElementById('vb').onclick=function(){el=!v.paused;if(el)v.pause();else go()};
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!el)go()}else v.pause()},{threshold:.35}).observe(v);
+})();
+document.getElementById('cp').onclick=function(){
+ var b=this,a='parapoly001@gmail.com';function ok(){b.textContent='Kopyalandı';setTimeout(function(){b.textContent='Kopyala'},2000)}
+ function eski(){var i=document.createElement('textarea');i.value=a;document.body.appendChild(i);i.select();try{if(document.execCommand('copy'))ok()}catch(e){}i.remove()}
+ if(navigator.clipboard)navigator.clipboard.writeText(a).then(ok,eski);else eski();
+};
 </script>
 </body>
 </html>
