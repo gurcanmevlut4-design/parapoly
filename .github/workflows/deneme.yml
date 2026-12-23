@@ -1,0 +1,34 @@
+name: Deneme uygulamasi
+# Yalniz bu dalda calisir. Siteyi, veritabani kurallarini ve son surumu degistirmez.
+on:
+  push:
+    branches: ['claude/project-thread-mkf36k']
+    paths: ['deneme/**', '.github/workflows/deneme.yml']
+permissions:
+  contents: write
+concurrency:
+  group: deneme
+  cancel-in-progress: true
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Derle
+        working-directory: deneme/uygulama
+        env:
+          RUN: 37
+        run: bash derle.sh
+      - name: Paket adini denetle
+        working-directory: deneme/uygulama
+        run: |
+          BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
+          "$ANDROID_HOME/build-tools/$BT/aapt" dump badging TapuBendeDeneme.apk | grep -E "^package|application-label:|targetSdk|isGame|orientation" || true
+          "$ANDROID_HOME/build-tools/$BT/aapt" dump badging TapuBendeDeneme.apk | grep -q "name='com.lnykox.parapoly.deneme'"
+          "$ANDROID_HOME/build-tools/$BT/aapt" dump xmltree TapuBendeDeneme.apk AndroidManifest.xml | grep -E "appCategory|windowSoftInputMode|screenOrientation" || true
+      - name: On surum olarak koy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "deneme-${{ github.run_number }}" deneme/uygulama/TapuBendeDeneme.apk --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --latest=false --title "Tapu Bende Deneme ${{ github.run_number }}" --notes "Deneme uygulamasi. Yayindaki oyunun yanina ayri kurulur."

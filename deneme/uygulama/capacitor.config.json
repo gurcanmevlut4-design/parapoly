@@ -1,0 +1,9 @@
+{
+  "appId": "com.lnykox.parapoly.deneme",
+  "appName": "Tapu Bende Deneme",
+  "webDir": "www",
+  "backgroundColor": "#1d0a52",
+  "android": {
+    "allowMixedContent": false
+  }
+}
