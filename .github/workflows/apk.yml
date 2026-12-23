@@ -29,6 +29,28 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+  hosting:
+    # Ayni siteyi Firebase Hosting'e de yayinlar (web.app adresi). Bozulursa Pages etkilenmez.
+    needs: site
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    concurrency:
+      group: parapoly-hosting
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: _paket
+      - name: Firebase Hosting'e yayinla
+        run: mkdir -p _site && tar -xf _paket/artifact.tar -C _site && python3 .github/scripts/hosting_yayin.py _site
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
   pages:
     needs: site
     runs-on: ubuntu-latest
