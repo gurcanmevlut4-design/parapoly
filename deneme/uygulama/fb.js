@@ -41,7 +41,7 @@ function idleChk(){if(!rt||OFFM||HOLD||BUSY>0||typeof rt.goOffline!='function')r
 setInterval(idleChk,4000);
 const op=f=>{wake();BUSY++;let pr;try{pr=Promise.resolve(f())}catch(e){pr=Promise.reject(e)}return pr.finally(()=>{BUSY=Math.max(0,BUSY-1);LAST=Date.now()})};
 const waitConn=ms=>CONN?Promise.resolve(true):new Promise(r=>{const t0=Date.now(),i=setInterval(()=>{if(CONN||Date.now()-t0>ms){clearInterval(i);r(CONN)}},100)});
-window.PARAPOLY_NET={off:()=>OFF,hold(b){b=!!b;if(b&&!HOLD){HOLD=true;wake()}else if(!b&&HOLD){HOLD=false;LAST=Date.now()}},state:()=>({online:!OFFM,conn:CONN,hold:HOLD,busy:BUSY})};
+window.PARAPOLY_NET={off:()=>OFF,ping(){if(!rt||OFFM)return Promise.resolve(-1);if(!CONN)return Promise.resolve(9999);const a=Date.now();return Promise.race([rt.ref('cfg/minVer').once('value').then(()=>Date.now()-a,()=>-1),wait(4000).then(()=>4000)])},hold(b){b=!!b;if(b&&!HOLD){HOLD=true;wake()}else if(!b&&HOLD){HOLD=false;LAST=Date.now()}},state:()=>({online:!OFFM,conn:CONN,hold:HOLD,busy:BUSY})};
 
 /* ---------- oda (anlık mesaj + kimler burada) ---------- */
 const rooms={};
